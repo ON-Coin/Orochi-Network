@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Orochi Tap ($ON) — Verifiable Rewards</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-cream: #FDFBF9;
+      --orochi-orange: #FF4D00;
+      --orochi-orange-light: #FF7A3D;
+      --orochi-orange-soft: rgba(255, 77, 0, 0.10);
+      --orochi-orange-border: rgba(255, 77, 0, 0.24);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --text-main: #141416;
+      --text-muted: #686873;
+      --shadow-ios: 0 12px 32px rgba(20, 20, 22, 0.06), 0 2px 6px rgba(255, 77, 0, 0.06);
+      --shadow-coin: 0 22px 48px rgba(255, 77, 0, 0.24), inset 0 2px 12px rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Orochi Network Grid & Circuit Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 77, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 77, 0, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(255, 77, 0, 0.16) 0%, rgba(255, 160, 110, 0.05) 48%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .circuit-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .circuit-line {
+      stroke: var(--orochi-orange);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 6;
+      fill: none;
+      animation: dashFlow 18s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 96px;
+    }
+
+    /* Glass Pill & Card Primitives */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-ios);
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .user-pill:active { transform: scale(0.97); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF4D00, #FF8547);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 115px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--orochi-orange);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .sync-dot.local {
+      background: #F59E0B;
+    }
+
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF4D00 0%, #FF6B2B 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 77, 0, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .wallet-btn:active { transform: scale(0.95); }
+
+    /* Level Progress Strip */
+    .level-card {
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .level-card:active { transform: scale(0.985); }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .level-tag {
+      color: var(--orochi-orange);
+      background: var(--orochi-orange-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 77, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF4D00, #FF8A4C);
+      transition: width 0.3s ease;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Balance Header */
+    .balance-box {
+      text-align: center;
+      margin: 4px 0 8px;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .balance-amount {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .balance-ticker {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--orochi-orange);
+      background: var(--orochi-orange-soft);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* Translucent iPhone Glassmorphism Coin */
+    .coin-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 270px;
+      margin: 4px 0;
+    }
+
+    .coin-ripple {
+      position: absolute;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 77, 0, 0.24);
+      animation: ripplePulse 3s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    .glass-coin {
+      position: relative;
+      width: 236px;
+      height: 236px;
+      border-radius: 50%;
+      background: radial-gradient(130% 130% at 28% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 245, 238, 0.65) 55%, rgba(255, 218, 200, 0.55) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-coin);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: manipulation;
+    }
+
+    .glass-coin.pressed {
+      transform: scale(0.935);
+    }
+
+    .coin-inner-ring {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 77, 0, 0.28);
+      background: rgba(255, 255, 255, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 4px 16px rgba(255, 77, 0, 0.12);
+    }
+
+    /* Exact Uploaded Orochi Logo Inside Coin */
+    .coin-logo-wrap {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(255, 77, 0, 0.22);
+      animation: logoBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes logoBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.035) rotate(1.5deg); }
+    }
+
+    .coin-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Glass Sheen Sweep */
+    .coin-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(125deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+
+    /* Floating +N Tap Number */
+    .tap-float {
+      position: fixed;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--orochi-orange);
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      z-index: 999;
+      animation: floatUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-78px) scale(1.2); }
+    }
+
+    /* Energy & Boost Row */
+    .energy-panel {
+      border-radius: 22px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .energy-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .energy-val {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .boost-pill {
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      border: 1px solid var(--orochi-orange-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .energy-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(20, 20, 22, 0.07);
+      overflow: hidden;
+    }
+
+    .energy-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF4D00, #FF944D);
+      transition: width 0.2s ease;
+    }
+
+    /* Section Cards for Boosts, Tasks, Friends, Levels */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .item-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--orochi-orange);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 77, 0, 0.24);
+    }
+
+    .action-btn.secondary {
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      box-shadow: none;
+    }
+
+    .action-btn.done {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    /* Referral Box */
+    .ref-box {
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ref-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 77, 0, 0.22);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    /* Bottom iOS Floating Pill Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 408px;
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 12px 32px rgba(20, 20, 22, 0.10);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--orochi-orange);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 77, 0, 0.32);
+    }
+
+    .nav-icon { font-size: 15px; line-height: 1; }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 22, 0.38);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFDFB;
+      border-radius: 28px 28px 0 0;
+      padding: 20px 18px 30px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #DCDCE0;
+      margin: 0 auto 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #141416;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Orochi Circuit Lines -->
+  <svg class="circuit-svg" viewBox="0 0 440 800" preserveAspectRatio="none">
+    <path class="circuit-line" d="M 0 160 L 110 160 L 140 190 L 300 190 L 330 160 L 440 160" />
+    <path class="circuit-line" d="M 0 540 L 95 540 L 125 510 L 315 510 L 345 540 L 440 540" />
+  </svg>
+
+  <div class="toast" id="toast">Synced</div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="user-pill glass" onclick="openApiModal()">
+        <div class="avatar" id="userAvatar">O</div>
+        <div class="user-meta">
+          <div class="user-name" id="userName">Orochi Player</div>
+          <div class="sync-badge">
+            <span class="sync-dot local" id="syncDot"></span>
+            <span id="syncText">Local Mode ⚙</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="wallet-btn" id="headerWalletBtn" onclick="openWalletModal()">
+        <span>💎</span>
+        <span id="headerWalletLabel">Wallet</span>
+      </button>
+    </div>
+
+    <!-- 10-Level Progress Strip -->
+    <div class="level-card glass" onclick="switchTab('levels')">
+      <div class="level-row">
+        <span id="levelName">Level 1 • Bronze Node</span>
+        <span class="level-tag" id="levelNextText">0 / 10,000 $ON</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="levelProgress"></div>
+      </div>
+    </div>
+
+    <!-- TAB 1: TAP -->
+    <div class="view active" id="view-tap">
+      <div class="balance-box">
+        <div class="balance-label">Verifiable Balance</div>
+        <div class="balance-amount">
+          <span id="balanceDisplay">0</span>
+          <span class="balance-ticker">$ON</span>
+        </div>
+      </div>
+
+      <div class="coin-stage">
+        <div class="coin-ripple"></div>
+        <div class="glass-coin" id="tapCoin">
+          <div class="coin-inner-ring">
+            <div class="coin-logo-wrap">
+              <img
+                class="coin-logo-img"
+                alt="Orochi Dragon Emblem"
+                src="data:image/jpeg;base64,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
