@@ -16,12 +16,12 @@ from pydantic import BaseModel
 import uvicorn
 
 # ==============================================================================
-# 1. ASOSIY SOZLAMALAR (BU YERGA O'Z MA'LUMOTLARINGIZNI KIRITING)
+# ASOSIY SOZLAMALAR (BU YERGA O'Z MA'LUMOTLARINGIZNI KIRITING)
 # ==============================================================================
-BOT_TOKEN = "9298642673:AAFfbPeodUD9Y5Pi9KstguGxCPwU2hwKxg8"  # Masalan: "7123456789:AAH..."
-OWNER_ID =  8813084675                                 # Sizning Telegram ID raqamingiz (@userinfobot dan olinadi)
-WEBAPP_URL = "https://on-coin.github.io/Orochi-Network/"  # GitHub Pages HTTPS havolangiz
-CHANNEL_USERNAME = "@orochi_network"                   # Tekshiriladigan kanal (bot kanalda ADMIN bo'lishi shart!)
+BOT_TOKEN = "9298642673:AAFfbPeodUD9Y5Pi9KstguGxCPwU2hwKxg8"
+OWNER_ID = 8813084675
+WEBAPP_URL = "https://on-coin.github.io/Orochi-Network/"
+CHANNEL_USERNAME = "@orochi_network"
 
 DB_PATH = "oncoin.db"
 REFERRAL_BONUS = 2500
@@ -32,7 +32,6 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 
-# --- MA'LUMOTLAR BAZASI (Har bir foydalanuvchi uchun shaxsiy hisob) ---
 async def init_db():
     async with aiosqlite.connect(DB_PATH) as db:
         await db.execute("""
@@ -58,7 +57,6 @@ async def init_db():
         await db.commit()
 
 
-# --- TELEGRAM WEBAPP IMZOSINI TEKSHIRISH ---
 def verify_telegram_webapp_data(init_data: str) -> dict:
     if not init_data:
         raise HTTPException(status_code=401, detail="initData topilmadi")
@@ -67,9 +65,7 @@ def verify_telegram_webapp_data(init_data: str) -> dict:
     if not received_hash:
         raise HTTPException(status_code=401, detail="Hash topilmadi")
 
-    data_check_string = "\n".join(
-        f"{k}={v}" for k, v in sorted(parsed_data.items())
-    )
+    data_check_string = "\n".join(f"{k}={v}" for k, v in sorted(parsed_data.items()))
     secret_key = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
     calculated_hash = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
 
@@ -87,7 +83,6 @@ async def is_user_subscribed(user_id: int) -> bool:
         return False
 
 
-# --- /start: HAR BIR FOYDALANUVCHI UCHUN SHAXSIY HISOB OCHISH ---
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message, command: CommandObject):
     user = message.from_user
@@ -127,7 +122,6 @@ async def cmd_start(message: types.Message, command: CommandObject):
         else:
             current_balance = row[1]
 
-    # Yangi foydalanuvchi qo'shilganda Owner'ga xabar yuborish
     if is_new and OWNER_ID:
         try:
             await bot.send_message(
@@ -158,7 +152,6 @@ async def cmd_start(message: types.Message, command: CommandObject):
     )
 
 
-# --- /admin: FAQAT OWNER UCHUN STATISTIKA ---
 @dp.message(Command("admin"))
 async def cmd_admin(message: types.Message):
     if message.from_user.id != OWNER_ID:
@@ -179,7 +172,6 @@ async def cmd_admin(message: types.Message):
     )
 
 
-# --- FASTAPI SERVER ---
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
