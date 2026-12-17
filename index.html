@@ -1,428 +1,728 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Orochi Tap ($ON) — Verifiable Data Mini App</title>
-
-  <!-- Telegram WebApp SDK -->
+  <title>Orochi Tap ($ON) — Verifiable Rewards</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            orochi: {
-              orange: '#FF4D00',
-              red: '#E64500',
-              peach: '#FFE8DC',
-              cream: '#FDFBF9',
-              obsidian: '#161618',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
+    :root {
+      --bg-cream: #FDFBF9;
+      --orochi-orange: #FF4D00;
+      --orochi-orange-light: #FF7A3D;
+      --orochi-orange-soft: rgba(255, 77, 0, 0.10);
+      --orochi-orange-border: rgba(255, 77, 0, 0.24);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --text-main: #141416;
+      --text-muted: #686873;
+      --shadow-ios: 0 12px 32px rgba(20, 20, 22, 0.06), 0 2px 6px rgba(255, 77, 0, 0.06);
+      --shadow-coin: 0 22px 48px rgba(255, 77, 0, 0.24), inset 0 2px 12px rgba(255, 255, 255, 0.95);
+    }
+
     * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
-      -webkit-user-select: none;
-      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
     }
 
     body {
-      background-color: #EFECE6;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #161618;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
       overflow-x: hidden;
-      margin: 0;
-      padding: 0;
+      display: flex;
+      justify-content: center;
     }
 
-    /* Orochi Cream-White Grid & Cryptographic Circuit Glow */
-    .orochi-grid-bg {
-      background-color: #FDFBF9;
+    /* Orochi Network Grid & Circuit Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
       background-image:
-        radial-gradient(circle at 50% 30%, rgba(255, 77, 0, 0.14) 0%, rgba(255, 224, 208, 0.3) 38%, rgba(253, 251, 249, 0) 72%),
-        radial-gradient(circle at 85% 88%, rgba(255, 77, 0, 0.08) 0%, transparent 50%),
-        linear-gradient(to right, rgba(22, 22, 24, 0.036) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(22, 22, 24, 0.036) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        linear-gradient(to right, rgba(255, 77, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 77, 0, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    /* iOS / iPhone Frosted Glassmorphism */
-    .ios-glass {
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 10px 28px -6px rgba(22, 22, 24, 0.06),
-        0 2px 6px -1px rgba(255, 77, 0, 0.04),
-        inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    .bg-glow {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(255, 77, 0, 0.16) 0%, rgba(255, 160, 110, 0.05) 48%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
     }
 
-    .ios-glass-strong {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow:
-        0 20px 44px -8px rgba(22, 22, 24, 0.14),
-        0 4px 12px -2px rgba(255, 77, 0, 0.07),
-        inset 0 1.5px 1px rgba(255, 255, 255, 1);
+    .circuit-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
     }
 
-    .squircle-xl { border-radius: 28px; }
-    .squircle-lg { border-radius: 22px; }
-    .squircle-md { border-radius: 16px; }
+    .circuit-line {
+      stroke: var(--orochi-orange);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 6;
+      fill: none;
+      animation: dashFlow 18s linear infinite;
+    }
 
-    /* 3D Translucent iPhone Glass Coin */
-    .glass-coin-wrapper {
-      perspective: 950px;
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 96px;
+    }
+
+    /* Glass Pill & Card Primitives */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-ios);
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .user-pill:active { transform: scale(0.97); }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF4D00, #FF8547);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 115px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--orochi-orange);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .sync-dot.local {
+      background: #F59E0B;
+    }
+
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF4D00 0%, #FF6B2B 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 77, 0, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .wallet-btn:active { transform: scale(0.95); }
+
+    /* Level Progress Strip */
+    .level-card {
+      border-radius: 20px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .level-card:active { transform: scale(0.985); }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .level-tag {
+      color: var(--orochi-orange);
+      background: var(--orochi-orange-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 77, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF4D00, #FF8A4C);
+      transition: width 0.3s ease;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Balance Header */
+    .balance-box {
+      text-align: center;
+      margin: 4px 0 8px;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .balance-amount {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .balance-ticker {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--orochi-orange);
+      background: var(--orochi-orange-soft);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+
+    /* Translucent iPhone Glassmorphism Coin */
+    .coin-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 270px;
+      margin: 4px 0;
+    }
+
+    .coin-ripple {
+      position: absolute;
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 77, 0, 0.24);
+      animation: ripplePulse 3s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ripplePulse {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      100% { transform: scale(1.24); opacity: 0; }
     }
 
     .glass-coin {
       position: relative;
-      border-radius: 9999px;
-      background: radial-gradient(125% 125% at 28% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 232, 220, 0.7) 44%, rgba(255, 77, 0, 0.18) 84%, rgba(255, 255, 255, 0.9) 100%);
-      backdrop-filter: blur(20px) saturate(190%);
-      -webkit-backdrop-filter: blur(20px) saturate(190%);
-      border: 2.5px solid rgba(255, 255, 255, 0.98);
-      box-shadow:
-        0 26px 52px -12px rgba(255, 77, 0, 0.34),
-        0 12px 24px -8px rgba(22, 22, 24, 0.1),
-        inset 0 4px 14px rgba(255, 255, 255, 1),
-        inset 0 -10px 22px rgba(255, 77, 0, 0.25);
-      transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+      width: 236px;
+      height: 236px;
+      border-radius: 50%;
+      background: radial-gradient(130% 130% at 28% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 245, 238, 0.65) 55%, rgba(255, 218, 200, 0.55) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-coin);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1);
       touch-action: manipulation;
     }
 
-    .glass-coin::before {
-      content: '';
-      position: absolute;
-      inset: 10px;
-      border-radius: 9999px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 77, 0, 0.14) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
+    .glass-coin.pressed {
+      transform: scale(0.935);
+    }
+
+    .coin-inner-ring {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 77, 0, 0.28);
+      background: rgba(255, 255, 255, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 4px 16px rgba(255, 77, 0, 0.12);
+    }
+
+    /* Exact Uploaded Orochi Logo Inside Coin */
+    .coin-logo-wrap {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(255, 77, 0, 0.22);
+      animation: logoBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes logoBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.035) rotate(1.5deg); }
+    }
+
+    .coin-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       pointer-events: none;
     }
 
-    /* Specular Glass Shine & Sweep */
-    .glass-coin-shine {
-      position: absolute;
-      top: 5%;
-      left: 14%;
-      width: 56%;
-      height: 27%;
-      border-radius: 9999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%);
-      transform: rotate(-18deg);
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    @keyframes specularSweep {
-      0%, 70% { transform: translateX(-140%) rotate(25deg); opacity: 0; }
-      85% { opacity: 0.55; }
-      100% { transform: translateX(180%) rotate(25deg); opacity: 0; }
-    }
-
-    .glass-sweep-beam {
-      position: absolute;
-      inset: -20%;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
-      width: 45%;
-      pointer-events: none;
-      animation: specularSweep 5.5s ease-in-out infinite;
-    }
-
-    /* Inner Dark-Amber / Obsidian Medallion */
-    .dragon-emblem-disc {
-      background: radial-gradient(120% 120% at 30% 20%, #2B170C 0%, #120E0D 72%, #2E0D00 100%);
-      box-shadow:
-        0 14px 30px rgba(230, 69, 0, 0.4),
-        inset 0 2px 5px rgba(255, 255, 255, 0.25),
-        inset 0 -4px 14px rgba(255, 77, 0, 0.48);
-      border: 2px solid rgba(255, 77, 0, 0.6);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    /* ==================== LIVING DRAGON ANIMATIONS ==================== */
-    @keyframes dragonBreathe {
-      0%, 100% {
-        transform: scale(1) rotate(0deg);
-        filter: drop-shadow(0 0 8px rgba(255, 77, 0, 0.55));
-      }
-      50% {
-        transform: scale(1.06) rotate(2.5deg);
-        filter: drop-shadow(0 0 18px rgba(255, 110, 30, 0.92));
-      }
-    }
-
-    .living-dragon-svg {
-      animation: dragonBreathe 3.4s ease-in-out infinite;
-      transform-origin: center center;
-    }
-
-    @keyframes dragonEyeGlow {
-      0%, 100% { fill: #FF9E44; opacity: 0.78; }
-      45% { fill: #FFFFFF; opacity: 1; }
-      70% { fill: #FF4D00; opacity: 0.92; }
-    }
-
-    .dragon-eye-living {
-      animation: dragonEyeGlow 2.3s ease-in-out infinite;
-    }
-
-    @keyframes fireAuraPulse {
-      0%, 100% { transform: scale(0.88); opacity: 0.32; }
-      50% { transform: scale(1.14); opacity: 0.7; }
-    }
-
-    .dragon-fire-aura {
-      background: radial-gradient(circle, rgba(255, 115, 0, 0.68) 0%, rgba(255, 77, 0, 0.24) 55%, transparent 75%);
-      animation: fireAuraPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes orbitSparksCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes orbitSparksCCW {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    .ember-orbit-cw { animation: orbitSparksCW 8.5s linear infinite; }
-    .ember-orbit-ccw { animation: orbitSparksCCW 12.5s linear infinite; }
-
-    /* Interactive Fire Flare on Tap */
-    .dragon-flare .dragon-emblem-disc {
-      box-shadow:
-        0 0 38px rgba(255, 95, 20, 0.9),
-        inset 0 0 24px rgba(255, 140, 40, 0.75);
-      border-color: #FF9E44;
-    }
-
-    .dragon-flare .living-dragon-svg {
-      filter: drop-shadow(0 0 22px rgba(255, 175, 70, 1)) brightness(1.2);
-    }
-
-    /* Floating +N $ON Particle */
-    @keyframes floatUpFade {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.85); }
-      30% { opacity: 1; transform: translate(-50%, -115%) scale(1.16); }
-      100% { opacity: 0; transform: translate(-50%, -235%) scale(0.95); }
-    }
-
-    .floating-tap-num {
-      position: fixed;
-      pointer-events: none;
-      font-weight: 900;
-      font-size: 1.35rem;
-      color: #FF4D00;
-      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.98), 0 4px 14px rgba(255, 77, 0, 0.35);
-      z-index: 80;
-      animation: floatUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes tapRipple {
-      0% { transform: scale(0.88); opacity: 0.78; }
-      100% { transform: scale(1.26); opacity: 0; }
-    }
-    .coin-ripple {
+    /* Glass Sheen Sweep */
+    .coin-sheen {
       position: absolute;
       inset: 0;
-      border-radius: 9999px;
-      border: 2px solid #FF4D00;
+      border-radius: 50%;
+      background: linear-gradient(125deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0) 60%);
       pointer-events: none;
-      animation: tapRipple 0.55s ease-out forwards;
     }
 
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -48; }
-    }
-    .circuit-dash {
-      stroke-dasharray: 6 6;
-      animation: dashFlow 2.2s linear infinite;
-    }
-
-    @keyframes subtlePulse {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.07); opacity: 0.18; }
-    }
-    .coin-aura {
-      animation: subtlePulse 3.5s ease-in-out infinite;
+    /* Floating +N Tap Number */
+    .tap-float {
+      position: fixed;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--orochi-orange);
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+      pointer-events: none;
+      z-index: 999;
+      animation: floatUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.85); }
+      100% { opacity: 0; transform: translateY(-78px) scale(1.2); }
+    }
+
+    /* Energy & Boost Row */
+    .energy-panel {
+      border-radius: 22px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .energy-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .energy-val {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .boost-pill {
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      border: 1px solid var(--orochi-orange-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .energy-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(20, 20, 22, 0.07);
+      overflow: hidden;
+    }
+
+    .energy-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF4D00, #FF944D);
+      transition: width 0.2s ease;
+    }
+
+    /* Section Cards for Boosts, Tasks, Friends, Levels */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      border-radius: 20px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .item-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--orochi-orange);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 77, 0, 0.24);
+    }
+
+    .action-btn.secondary {
+      background: var(--orochi-orange-soft);
+      color: var(--orochi-orange);
+      box-shadow: none;
+    }
+
+    .action-btn.done {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    /* Referral Box */
+    .ref-box {
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ref-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 77, 0, 0.22);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    /* Bottom iOS Floating Pill Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 408px;
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 12px 32px rgba(20, 20, 22, 0.10);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--orochi-orange);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 77, 0, 0.32);
+    }
+
+    .nav-icon { font-size: 15px; line-height: 1; }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 22, 0.38);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFDFB;
+      border-radius: 28px 28px 0 0;
+      padding: 20px 18px 30px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #DCDCE0;
+      margin: 0 auto 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #141416;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center sm:py-4">
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-  <!-- Main Mobile App Container -->
-  <div id="app-shell" class="relative w-full max-w-[430px] h-[100dvh] sm:h-[860px] sm:max-h-[93dvh] orochi-grid-bg sm:rounded-[44px] sm:border-[6px] sm:border-white sm:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.18)] flex flex-col overflow-hidden">
+  <!-- Orochi Circuit Lines -->
+  <svg class="circuit-svg" viewBox="0 0 440 800" preserveAspectRatio="none">
+    <path class="circuit-line" d="M 0 160 L 110 160 L 140 190 L 300 190 L 330 160 L 440 160" />
+    <path class="circuit-line" d="M 0 540 L 95 540 L 125 510 L 315 510 L 345 540 L 440 540" />
+  </svg>
 
-    <!-- ==================== TOP IOS GLASS HEADER ==================== -->
-    <header class="relative z-30 px-3.5 pt-3 pb-1.5 flex items-center justify-between gap-1.5">
-      <!-- Telegram User Profile Pill -->
-      <div onclick="openProfileModal()" class="ios-glass active:scale-95 transition-transform cursor-pointer rounded-full pl-1.5 pr-2.5 py-1 flex items-center gap-2 min-w-0">
-        <div id="user-avatar-container" class="w-8 h-8 shrink-0 rounded-full bg-neutral-900 border border-[#FF4D00]/70 flex items-center justify-center overflow-hidden shadow-xs">
-          <svg class="w-6 h-6 living-dragon-svg" viewBox="0 0 100 100" fill="none">
-            <path d="M50 14C29.5 14 14 29.8 14 50.2C14 70.6 30.2 87 50.5 87C68.2 87 82.8 74.5 86.2 57.8C86.9 54.4 87.1 50.8 86.7 47.2L89.5 44.5L85.8 41.8L88.8 38.2L84.2 35.8L86.6 31.5L81.4 30.2L82.8 25.2L77.2 25.4L76.8 19.8L71.2 21.8L68.5 16.5L63.5 19.5L59.5 14.5L55.2 18.8C50.5 17.5 45.2 18.2 40.8 20.8L37.5 17.8L36.2 23.2C31.5 26.8 28.2 31.8 27.5 36.8C27.2 39.2 28.8 41.2 31.2 41.5L34.5 41.8L32.8 44.2C34.5 45.5 36.8 45.8 38.8 44.8L41.5 43.2C44.2 41.5 47.5 41.2 50.5 42.2L53.8 43.2C51.8 39.5 52.2 34.8 55.2 31.8C60.5 27.5 68.5 29.2 72.5 35.2C76.8 41.8 76.2 51.2 71.2 58.2C65.8 65.8 56.2 70.2 46.8 68.8C35.2 67.2 26.5 56.8 27.2 45.2C27.5 39.8 29.8 34.8 33.5 31.2C28.5 34.2 24.5 39.5 23.2 45.8C20.5 59.5 29.8 73.2 43.8 76.2C57.8 79.2 71.8 70.5 75.5 56.8C77.2 50.5 76.5 43.8 73.8 38.2" fill="#FF4D00"/>
-            <path d="M51 15C31 15 15 31 15 51C15 71 31 87 51 87C68 87 82.5 75 86 58.5C82 69 71 76.5 58 76.5C41.5 76.5 28 63 28 46.5C28 35.5 34 26 43 21L40 16.5L47 18.5L51 13L54 18.5L61 15.5L59 21.5L66 20L63 25.5L70 25.5L66 30.5L72 32L67 36.5L72 39.5L66 42.5C61 36.5 52 35.5 45 39.5L39 43C36 44.5 32 43.5 30.5 40.5C29.5 38.5 30.5 36 32.5 35L35 34L33 31.5C36.5 27.5 41.5 25 47 25C52 25 56.5 27 60 30.5" fill="#FF4D00"/>
-          </svg>
-        </div>
-        <div class="flex flex-col min-w-0">
-          <div class="flex items-center gap-1">
-            <span id="header-user-name" class="font-extrabold text-[12px] tracking-tight text-[#161618] truncate max-w-[100px]">
-              Orochi Miner
-            </span>
-            <span id="tg-verified-badge" class="hidden text-[10px] text-sky-500 font-bold" title="Telegram Verified">✓</span>
+  <div class="toast" id="toast">Synced</div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="user-pill glass" onclick="openApiModal()">
+        <div class="avatar" id="userAvatar">O</div>
+        <div class="user-meta">
+          <div class="user-name" id="userName">Orochi Player</div>
+          <div class="sync-badge">
+            <span class="sync-dot local" id="syncDot"></span>
+            <span id="syncText">Local Mode ⚙</span>
           </div>
-          <span id="header-user-username" class="text-[10px] font-mono text-neutral-500 truncate leading-tight">
-            @oncoin_player
-          </span>
         </div>
       </div>
 
-      <!-- Right Controls: Cloud Sync Status + Settings Gear + Wallet Pill -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Cloud Sync Status Pill + Gear Trigger -->
-        <button onclick="openApiSettingsModal()" id="sync-status-pill" class="ios-glass active:scale-95 transition-transform rounded-full px-2.5 py-1.5 flex items-center gap-1 text-[10px] font-mono font-bold text-neutral-600" title="Configure Backend API URL">
-          <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-          <span id="sync-label" class="hidden xs:inline sm:inline">Local Demo</span>
-          <span class="text-neutral-400">⚙</span>
-        </button>
+      <button class="wallet-btn" id="headerWalletBtn" onclick="openWalletModal()">
+        <span>💎</span>
+        <span id="headerWalletLabel">Wallet</span>
+      </button>
+    </div>
 
-        <!-- Telegram Wallet Pill Button -->
-        <button id="wallet-header-btn" onclick="openTelegramWalletModal()" class="ios-glass active:scale-95 transition-transform rounded-full px-2.5 py-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#161618]">
-          <span id="wallet-status-dot" class="w-2 h-2 rounded-full bg-[#FF4D00] animate-pulse"></span>
-          <span id="wallet-header-text" class="font-mono text-[11px] font-bold">Wallet</span>
-        </button>
+    <!-- 10-Level Progress Strip -->
+    <div class="level-card glass" onclick="switchTab('levels')">
+      <div class="level-row">
+        <span id="levelName">Level 1 • Bronze Node</span>
+        <span class="level-tag" id="levelNextText">0 / 10,000 $ON</span>
       </div>
-    </header>
+      <div class="progress-track">
+        <div class="progress-fill" id="levelProgress"></div>
+      </div>
+    </div>
 
-    <!-- ==================== MAIN SCROLLABLE VIEWPORT ==================== -->
-    <main class="relative flex-1 overflow-y-auto no-scrollbar px-4 pb-28">
-
-      <!-- ==================== TAB 1: TAP (MINE) ==================== -->
-      <section id="tab-tap" class="h-full flex flex-col justify-between pt-0.5 pb-2">
-        
-        <!-- Balance & 10-Level Roadmap Progress -->
-        <div class="flex flex-col items-center text-center">
-          <button onclick="openLevelsModal()" class="ios-glass rounded-full px-3.5 py-1 flex items-center gap-2 mb-2 active:scale-95 transition-transform">
-            <span class="w-2 h-2 rounded-full bg-[#FF4D00]"></span>
-            <span id="rank-label" class="text-[11px] font-extrabold text-[#161618]">Level 1 / 10</span>
-            <span class="text-[10px] font-mono text-[#E64500] bg-[#FFE8DC] px-1.5 py-0.5 rounded-full font-bold" id="tap-power-badge">+1 / tap</span>
-            <span class="text-[10px] text-neutral-400">›</span>
-          </button>
-
-          <!-- Main $ON Balance -->
-          <div class="flex items-center justify-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-neutral-900 border border-[#FF4D00] flex items-center justify-center shadow-md">
-              <span class="text-[#FF4D00] font-black text-xs">$ON</span>
-            </div>
-            <h1 id="balance-display" class="text-[38px] sm:text-[42px] font-black tracking-tight text-[#161618] leading-none tabular-nums">
-              0
-            </h1>
-          </div>
-
-          <!-- Level Progress Bar -->
-          <div class="w-full max-w-[275px] mt-2">
-            <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500 mb-1">
-              <span id="level-name-sub" class="font-semibold text-neutral-700">Bronze Node</span>
-              <span id="level-target-text" class="font-bold text-[#E64500]">0 / 10,000</span>
-            </div>
-            <div class="w-full h-1.5 bg-neutral-200/90 rounded-full overflow-hidden">
-              <div id="level-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#FF7A3D] to-[#FF4D00] transition-all duration-200" style="width: 0%;"></div>
-            </div>
-          </div>
+    <!-- TAB 1: TAP -->
+    <div class="view active" id="view-tap">
+      <div class="balance-box">
+        <div class="balance-label">Personal Balance</div>
+        <div class="balance-amount">
+          <span id="balanceDisplay">0</span>
+          <span class="balance-ticker">$ON</span>
         </div>
+      </div>
 
-        <!-- Centerpiece: Living Orochi Dragon Glassmorphic 3D Coin -->
-        <div class="relative flex items-center justify-center my-auto py-1">
-          
-          <!-- SVG Circuit Lines -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 320" fill="none">
-            <path d="M18 72 H92 L122 108 H148" stroke="#FF4D00" stroke-opacity="0.38" stroke-width="1.3" class="circuit-dash" />
-            <path d="M14 248 H86 L116 212 H146" stroke="#161618" stroke-opacity="0.18" stroke-width="1.3" class="circuit-dash" />
-            <path d="M342 64 H268 L238 104 H212" stroke="#161618" stroke-opacity="0.18" stroke-width="1.3" class="circuit-dash" />
-            <path d="M346 252 H270 L240 214 H212" stroke="#FF4D00" stroke-opacity="0.38" stroke-width="1.3" class="circuit-dash" />
-          </svg>
-
-          <!-- Floating Cryptographic Pills -->
-          <div class="absolute top-2 left-1 ios-glass rounded-xl px-2.5 py-1 pointer-events-none opacity-90">
-            <div class="text-[9px] font-mono text-[#FF4D00] font-bold">zkDatabase</div>
-            <div id="cloud-proof-sub" class="text-[9px] font-mono text-neutral-500">proof: verified</div>
-          </div>
-
-          <div class="absolute top-2 right-1 ios-glass rounded-lg px-2 py-1 pointer-events-none opacity-90">
-            <span id="live-proof-hash" class="text-[9px] font-mono text-neutral-600">0x3C7D...1JK5</span>
-          </div>
-
-          <div class="absolute bottom-2 left-1 ios-glass rounded-lg px-2 py-1 pointer-events-none opacity-90">
-            <span class="text-[9px] font-mono text-neutral-600">ZKP • FHE • TEE</span>
-          </div>
-
-          <div class="absolute bottom-2 right-1 ios-glass rounded-lg px-2 py-1 pointer-events-none flex items-center gap-1 opacity-90">
-            <span class="text-[9px] font-mono text-neutral-600">ON COIN</span>
-            <span class="text-[9px] text-[#FF4D00] font-bold">✓</span>
-          </div>
-
-          <!-- Soft Ambient Aura -->
-          <div class="absolute w-64 h-64 rounded-full bg-gradient-to-tr from-[#FF4D00]/25 to-[#FFD8C7]/45 blur-2xl coin-aura pointer-events-none"></div>
-
-          <!-- Interactive 3D Glass Coin -->
-          <div class="glass-coin-wrapper relative z-10">
-            <div id="tap-coin" class="glass-coin w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center select-none overflow-hidden">
-              <div class="glass-coin-shine"></div>
-              <div class="glass-sweep-beam"></div>
-
-              <!-- Inner Frosted Glass Ring -->
-              <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-white/85 bg-white/30 backdrop-blur-md flex items-center justify-center shadow-inner relative">
-                
-                <!-- Orbiting Fire Sparks Ring 1 -->
-                <div class="absolute inset-1.5 rounded-full ember-orbit-cw pointer-events-none">
-                  <span class="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FF4D00] shadow-[0_0_8px_#FF4D00]"></span>
-                  <span class="absolute bottom-1 right-5 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#F59E0B]"></span>
-                </div>
-
-                <!-- Orbiting Fire Sparks Ring 2 -->
-                <div class="absolute inset-3 rounded-full ember-orbit-ccw pointer-events-none">
-                  <span class="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#FF7A3D] shadow-[0_0_6px_#FF7A3D]"></span>
-                </div>
-
-                <!-- Center Dark-Amber/Obsidian Medallion with Living Orochi Dragon -->
-                <div class="dragon-emblem-disc w-32 h-32 sm:w-36 sm:h-36 rounded-full flex flex-col items-center justify-center relative overflow-hidden">
-                  <div class="absolute inset-0 dragon-fire-aura pointer-events-none"></div>
-                  <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/20 pointer-events-none"></div>
-
-                  <svg class="w-24 h-24 sm:w-28 sm:h-28 living-dragon-svg relative z-10" viewBox="0 0 200 200" fill="none">
-                    <defs>
-                      <linearGradient id="dragonFireGrad" x1="26" y1="28" x2="176" y2="173" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FF7A2F"/>
-                        <stop offset="50%" stop-color="#FF4D00"/>
-                        <stop offset="100%" stop-color="#D93600"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M98 28C57.5 28 26 59.8 26 100.2C26 140.6 58.2 173 98.5 173C13
+      <div class="coin-stage">
+        <div class="coin-ripple"></div>
+        <div class="glass-coin" id="tapCoin">
+          <div class="coin-inner-ring">
+            <div class="coin-logo-wrap">
+              <img
+                class="coin-logo-img"
+                alt="Orochi Dragon Emblem"
+                src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAEEAQQDASIAAhEBAxEB/8QAHQAAAgEFAQEAAAAAAAAAAAAAAAECAwUGBwgECf/EAEYQAAECBAQEAwQHBAkEAgMAAAEAAgMEESEFBjFBBxJRYXGBkQgTIqEUMkJSYrHBI4LR8BUkY3KSorLh8TNEU8IWNENz0v/EABwBAAAHAQEAAAAAAAAAAAAAAAABAgMEBQYHCP/EADkRAAEDAgMECQMEAQMFAAAAAAEAAgMEEQUhMQYSQVETImFxgZGhsdEUI8EyQlLh8DNykgcWYoLx/9oADAMBAAIRAxEAPwDejWqoG1Na+KYb2oqjW1pY+a2d1nyk0CtBZT5a0vTspBt9PNTFARYVRXTZUWsFVUayik1hAup8gFx4hJJRFQA7WU2trS9iphna5VQMpqkkorKDW6mgOyqNbUXvayk1tBVTa3RNuKdYM0mMoAbquxl6aXUGt726quzeihyFWUKqsBsvZB10815WVBsKL1QDrfdV0qtYcl7GCtDrW69DKnzXnh2HZegGw6qA7VWTTkqjTTRTFR1ooNvXdToaVCaGSIqX81Uh5Jan5JjdK1SSpg17hSFe6sUXOGDw8RGHQZwTeIn/ALWTHvojR1dy2aO5IXqxnMmE5eg+9xXEJaTafqiK8BzvBup8gkh7bXujMMlw3dNzplqrsKUSJtVeDC8Ubi8D6RClZqFLupyOmYfu3PHUNPxAeICuNbXt4JbTfMJlwLTYpD0opa0pqogKRTiIpkVHRMEb0KiD6p3qDslhJKRF1IdK3USDXRSb5hLCSVKgr1CVa+qLE0KjUXuU6kINEIBpXT1QgjstQBlDfRVGtv4IaK9VVaKXWlusqUmtoPFSa2/dSAprYbKo1vgk3SSk1tbdVNrDWp9FIC+1VMN2/NJJRIDTuFINN9E2tvpdVWtskEoKAFRpbVT5d6qfKQN7qXLWhTbnJ6MJNZ81Ua25NEBvoqrGiqiyFWEIUmDwsvTCbcbKi0U9NV6YYpS9lAlVpCvQxehooBQKiwVGlT1VdoBPdQX6qwZopDTzVQU1O6teN47h+XMNi4hicyyXlIQu52pOwaNST0C5qz/xixTNz4klIGJh+D3Hu2mkWMPxuGg/CLdaqvqqyOnHW15K2wvBqnEn2iFmjVx0HyVuDOXGrAssuiysjTFMSbYw4D6QoZ/E/wDQV8lrKbzHjub5YYnmzHX4JlmISYctKAtiTY+7CYPieNudx5VrKRjS8gRHiQYczHF4cGIKwm/iePtdm6deiveXsv45xJzB7mHEfGjuAMeajVLIEPQE00GwaPAKkfXS1Dra30aPzzW3iwOloGF97Aavdmf/AFGg77Hsusvw7O2LYi9mWeHWDDCpeJq9lHzMQbxIkQ2b3O2xW3Mj8J5PLsZuK4vHOLZhceZ01GJe2Efwc1/3jfpRZDkzJOF5IwsSeHw6xH0MaZeP2kd3U9ug0C9eZc04ZlLC4mIYnMCHBFmMAq+K77rW7n8t1cQUvRt6SoNyPIdyx1fiZqHmnw9ha05X1c/vOvh5q7GPCZHhwTEaI0RrnNZW5ApU+Fx6qsB0C11wumZ/M5xPOGJMMN2IuECSgVqIMswmw8XEkncjwWxbillNhk6Ru+OPsqSqgNPKYibka9/EeGiY0GyYFdEC9L3R17lSGlRimE6WolSte+yY9AlhEVHzUq1QNa7Jg3FUsJJSsTZAN9LI0rVMUCdSEieyFKhOhCEES1O0EeKm1uqGNrqNlVAFloisuUgL0CqhtkNbU7qoG1Opp1SSUSQbXXdVALaAJtbW1/BTAvYf7JBKFkmtrbuqlNjoEw0dKlVKX/m6QSjAUQK9FIClqVoNaJ03/NVOXc7ppxUiNqi1tNrqo1pF99qrGMz5/wAByi0snpsOm6VErAHPFPiNGjuSFpzMXHPHMRc6HhMKHhkvs8UiRj+8RQeQ81TVuKU9Pk51zyGq12D7M4hiID4mWb/I5D5PgF0RMzMvIwnR5qPCl4Q+3FeGN9SsVn+LeT8LJDsXbMPb9mVhui/MCnzXMZiYtmnE4MJ8SaxLEJh/LDa9xiPc49K6fkF0Rw9
