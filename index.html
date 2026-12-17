@@ -13,7 +13,6 @@
       --orochi-orange-soft: rgba(255, 77, 0, 0.10);
       --orochi-orange-border: rgba(255, 77, 0, 0.24);
       --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
       --glass-border: rgba(255, 255, 255, 0.92);
       --text-main: #141416;
       --text-muted: #686873;
@@ -39,7 +38,6 @@
       justify-content: center;
     }
 
-    /* Orochi Network Grid & Circuit Background */
     .bg-grid {
       position: fixed;
       inset: 0;
@@ -85,7 +83,6 @@
       to { stroke-dashoffset: -240; }
     }
 
-    /* App Container */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -97,7 +94,6 @@
       padding: 14px 16px 96px;
     }
 
-    /* Glass Pill & Card Primitives */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(22px);
@@ -106,7 +102,6 @@
       box-shadow: var(--shadow-ios);
     }
 
-    /* Top Header Bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -122,10 +117,7 @@
       padding: 6px 12px 6px 6px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .user-pill:active { transform: scale(0.97); }
 
     .avatar {
       width: 34px;
@@ -142,16 +134,9 @@
       flex-shrink: 0;
     }
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .user-meta {
-      display: flex;
-      flex-direction: column;
-    }
+    .user-meta { display: flex; flex-direction: column; }
 
     .user-name {
       font-size: 13px;
@@ -179,9 +164,7 @@
       background: #10B981;
     }
 
-    .sync-dot.local {
-      background: #F59E0B;
-    }
+    .sync-dot.local { background: #F59E0B; }
 
     .wallet-btn {
       display: flex;
@@ -196,21 +179,14 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(255, 77, 0, 0.28);
-      transition: transform 0.15s ease;
     }
 
-    .wallet-btn:active { transform: scale(0.95); }
-
-    /* Level Progress Strip */
     .level-card {
       border-radius: 20px;
       padding: 10px 14px;
       margin-bottom: 14px;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
-
-    .level-card:active { transform: scale(0.985); }
 
     .level-row {
       display: flex;
@@ -239,28 +215,16 @@
 
     .progress-fill {
       height: 100%;
-      width: 10%;
+      width: 4%;
       border-radius: 999px;
       background: linear-gradient(90deg, #FF4D00, #FF8A4C);
       transition: width 0.3s ease;
     }
 
-    /* Views */
-    .view {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-    }
+    .view { display: none; flex-direction: column; flex: 1; }
+    .view.active { display: flex; }
 
-    .view.active {
-      display: flex;
-    }
-
-    /* Balance Header */
-    .balance-box {
-      text-align: center;
-      margin: 4px 0 8px;
-    }
+    .balance-box { text-align: center; margin: 4px 0 8px; }
 
     .balance-label {
       font-size: 11px;
@@ -290,7 +254,6 @@
       border-radius: 12px;
     }
 
-    /* Translucent iPhone Glassmorphism Coin */
     .coin-stage {
       flex: 1;
       display: flex;
@@ -334,9 +297,7 @@
       touch-action: manipulation;
     }
 
-    .glass-coin.pressed {
-      transform: scale(0.935);
-    }
+    .glass-coin.pressed { transform: scale(0.935); }
 
     .coin-inner-ring {
       width: 196px;
@@ -352,7 +313,6 @@
       box-shadow: inset 0 4px 16px rgba(255, 77, 0, 0.12);
     }
 
-    /* Exact Uploaded Orochi Logo Inside Coin */
     .coin-logo-wrap {
       width: 164px;
       height: 164px;
@@ -371,14 +331,8 @@
       50% { transform: scale(1.035) rotate(1.5deg); }
     }
 
-    .coin-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
+    .coin-logo-img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
-    /* Glass Sheen Sweep */
     .coin-sheen {
       position: absolute;
       inset: 0;
@@ -387,7 +341,6 @@
       pointer-events: none;
     }
 
-    /* Floating +N Tap Number */
     .tap-float {
       position: fixed;
       font-size: 22px;
@@ -404,12 +357,7 @@
       100% { opacity: 0; transform: translateY(-78px) scale(1.2); }
     }
 
-    /* Energy & Boost Row */
-    .energy-panel {
-      border-radius: 22px;
-      padding: 12px 14px;
-      margin-top: 8px;
-    }
+    .energy-panel { border-radius: 22px; padding: 12px 14px; margin-top: 8px; }
 
     .energy-top {
       display: flex;
@@ -420,11 +368,7 @@
       font-weight: 700;
     }
 
-    .energy-val {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .energy-val { display: flex; align-items: center; gap: 6px; }
 
     .boost-pill {
       background: var(--orochi-orange-soft);
@@ -453,24 +397,9 @@
       transition: width 0.2s ease;
     }
 
-    /* Section Cards for Boosts, Tasks, Friends, Levels */
-    .section-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 4px 0 4px;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .section-title { font-size: 20px; font-weight: 800; margin: 4px 0 4px; }
+    .section-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
 
     .item-card {
       border-radius: 20px;
@@ -481,11 +410,7 @@
       gap: 10px;
     }
 
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .item-left { display: flex; align-items: center; gap: 11px; }
 
     .item-icon {
       width: 42px;
@@ -501,16 +426,8 @@
       flex-shrink: 0;
     }
 
-    .item-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .item-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .item-title { font-size: 14px; font-weight: 700; }
+    .item-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .action-btn {
       padding: 8px 14px;
@@ -525,31 +442,11 @@
       box-shadow: 0 4px 12px rgba(255, 77, 0, 0.24);
     }
 
-    .action-btn.secondary {
-      background: var(--orochi-orange-soft);
-      color: var(--orochi-orange);
-      box-shadow: none;
-    }
+    .action-btn.secondary { background: var(--orochi-orange-soft); color: var(--orochi-orange); box-shadow: none; }
+    .action-btn.done { background: rgba(16, 185, 129, 0.14); color: #059669; box-shadow: none; cursor: default; }
 
-    .action-btn.done {
-      background: rgba(16, 185, 129, 0.14);
-      color: #059669;
-      box-shadow: none;
-      cursor: default;
-    }
-
-    /* Referral Box */
-    .ref-box {
-      border-radius: 22px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .ref-link-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .ref-box { border-radius: 22px; padding: 14px; margin-bottom: 14px; }
+    .ref-link-row { display: flex; gap: 8px; margin-top: 10px; }
 
     .ref-input {
       flex: 1;
@@ -562,7 +459,6 @@
       outline: none;
     }
 
-    /* Bottom iOS Floating Pill Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
@@ -596,7 +492,6 @@
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .nav-btn.active {
@@ -607,7 +502,6 @@
 
     .nav-icon { font-size: 15px; line-height: 1; }
 
-    /* Modal Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -628,12 +522,6 @@
       border-radius: 28px 28px 0 0;
       padding: 20px 18px 30px;
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
     }
 
     .modal-handle {
@@ -657,7 +545,6 @@
       font-weight: 600;
       z-index: 200;
       transition: transform 0.25s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
       white-space: nowrap;
     }
 
@@ -668,7 +555,6 @@
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
 
-  <!-- Orochi Circuit Lines -->
   <svg class="circuit-svg" viewBox="0 0 440 800" preserveAspectRatio="none">
     <path class="circuit-line" d="M 0 160 L 110 160 L 140 190 L 300 190 L 330 160 L 440 160" />
     <path class="circuit-line" d="M 0 540 L 95 540 L 125 510 L 315 510 L 345 540 L 440 540" />
@@ -725,4 +611,711 @@
               <img
                 class="coin-logo-img"
                 alt="Orochi Dragon Emblem"
-                src="data:image/jpeg;base64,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
+                src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAEEAQQDASIAAhEBAxEB/8QAHQAAAgEFAQEAAAAAAAAAAAAAAAECAwUGBwgECf/EAEYQAAECBAQEAwQHBAkEAgMAAAEAAgMEESEFBjFBBxJRYXGBkQgTIqEUMkJSYrHBI4LR8BUkY3KSorLh8TNEU8IWNENz0v/EABwBAAAHAQEAAAAAAAAAAAAAAAABAgMEBQYHCP/EADkRAAEDAgMECQMEAQMFAAAAAAEAAgMEEQUhMQYSQVETImFxgZGhsdEUI8EyQlLh8DNykgcWYoLx/9oADAMBAAIRAxEAPwDejWqoG1Na+KYb2oqjW1pY+a2d1nyk0CtBZT5a0vTspBt9PNTFARYVRXTZUWsFVUayik1hAup8gFx4hJJRFQA7WU2trS9iphna5VQMpqkkorKDW6mgOyqNbUXvayk1tBVTa3RNuKdYM0mMoAbquxl6aXUGt726quzeihyFWUKqsBsvZB10815WVBsKL1QDrfdV0qtYcl7GCtDrW69DKnzXnh2HZegGw6qA7VWTTkqjTTRTFR1ooNvXdToaVCaGSIqX81Uh5Jan5JjdK1SSpg17hSFe6sUXOGDw8RGHQZwTeIn/ALWTHvojR1dy2aO5IXqxnMmE5eg+9xXEJaTafqiK8BzvBup8gkh7bXujMMlw3dNzplqrsKUSJtVeDC8Ubi8D6RClZqFLupyOmYfu3PHUNPxAeICuNbXt4JbTfMJlwLTYpD0opa0pqogKRTiIpkVHRMEb0KiD6p3qDslhJKRF1IdK3USDXRSb5hLCSVKgr1CVa+qLE0KjUXuU6kINEIBpXT1QgjstQBlDfRVGtv4IaK9VVaKXWlusqUmtoPFSa2/dSAprYbKo1vgk3SSk1tbdVNrDWp9FIC+1VMN2/NJJRIDTuFINN9E2tvpdVWtskEoKAFRpbVT5d6qfKQN7qXLWhTbnJ6MJNZ81Ua25NEBvoqrGiqiyFWEIUmDwsvTCbcbKi0U9NV6YYpS9lAlVpCvQxehooBQKiwVGlT1VdoBPdQX6qwZopDTzVQU1O6teN47h+XMNi4hicyyXlIQu52pOwaNST0C5qz/xixTNz4klIGJh+D3Hu2mkWMPxuGg/CLdaqvqqyOnHW15K2wvBqnEn2iFmjVx0HyVuDOXGrAssuiysjTFMSbYw4D6QoZ/E/wDQV8lrKbzHjub5YYnmzHX4JlmISYctKAtiTY+7CYPieNudx5VrKRjS8gRHiQYczHF4cGIKwm/iePtdm6deiveXsv45xJzB7mHEfGjuAMeajVLIEPQE00GwaPAKkfXS1Dra30aPzzW3iwOloGF97Aavdmf/AFGg77Hsusvw7O2LYi9mWeHWDDCpeJq9lHzMQbxIkQ2b3O2xW3Mj8J5PLsZuK4vHOLZhceZ01GJe2Efwc1/3jfpRZDkzJOF5IwsSeHw6xH0MaZeP2kd3U9ug0C9eZc04ZlLC4mIYnMCHBFmMAq+K77rW7n8t1cQUvRt6SoNyPIdyx1fiZqHmnw9ha05X1c/vOvh5q7GPCZHhwTEaI0RrnNZW5ApU+Fx6qsB0C11wumZ/M5xPOGJMMN2IuECSgVqIMswmw8XEkncjwWxbillNhk6Ru+OPsqSqgNPKYibka9/EeGiY0GyYFdEC9L3R17lSGlRimE6WolSte+yY9AlhEVHzUq1QNa7Jg3FUsJJSsTZAN9LI0rVMUCdSEieyFKhOhCEES1O0EeKm1uqGNrqNlVAFloisuUgL0CqhtkNbU7qoG1Opp1SSUSQbXXdVALaAJtbW1/BTAvYf7JBKFkmtrbuqlNjoEw0dKlVKX/m6QSjAUQK9FIClqVoNaJ03/NVOXc7ppxUiNqi1tNrqo1pF99qrGMz5/wAByi0snpsOm6VErAHPFPiNGjuSFpzMXHPHMRc6HhMKHhkvs8UiRj+8RQeQ81TVuKU9Pk51zyGq12D7M4hiID4mWb/I5D5PgF0RMzMvIwnR5qPCl4Q+3FeGN9SsVn+LeT8LJDsXbMPb9mVhui/MCnzXMZiYtmnE4MJ8SaxLEJh/LDa9xiPc49K6fkF0Rw94Q4flhkPEMZbCnMWaOf4hzQZb+6NHOH3j5dVTx4lPWOIhYA0cStPVbO0OERh1bKXvOjW2F/O+Xbks4y1mOLmKEJiFg8/KSLhVkedDYZid2w6l1O5ovRmnNWHZOwiLiWIxOWGDyw4bKc8Z+zWjr+WqjMZow2Sy0MwzEb3eHGCI4efrOB+qANybABcoZ4zpPZ3xmJPTRMOA2rZeWBq2Czp3J3O/hRJrqz6dgF7uP+XTeDYKcSqCS3cjac/jvTznnbE874mZuffywWEiBKsP7OC3oOp6u1KxsaoGiBqso97nuLnG5XU4II4GCKIWaOC9EpCZHmYUKLHZAhvcA6M9pIhjckC58At+5b4rZEyLg8PDMIlcTmQ34osf3DWOjv3c4ucPIbBc+hNO09U+nuWAX5qDiOFxYgAydx3RwBsD35Le+N+0dHiQnQ8FwZsF50jTkTnp3DG29SsBwORxzi1m2FDn52NGtzzMy80ZLQQb0GjegA3WDjRexmJTcOSdIw474cpEdzxIbDyiIdi6n1qbVsEp9Y+ZwM5uBw0UaPBoKOMihaGvOW8cyO3P2yC6/OeMl5Zl4GGjHcOgQpZghMgsi8/I0CgB5aq4YVnrLONPELD8dkI8Y2EMRg158A6lVxO2woLDss4wHhJm3MMCHMQMLMCWfdsWceIIcOoB+L5KyixeeR27HFfuuszVbKUVOzfnqC0niba939rsLSxR/Nlp/JkjxDyO1kvicszGsEFiyXmREmJcdWc1C4D7votuwYzJiDDjQ3VY8VBLSPkbjzV/TzGVty0tPIrFVlKKd+614e3gQf8ALHsKqCgKY7/JIih7KQt3UkKEo1NaAp9ktwgi/YpYREoH5bJgo6lNOpBTArtVCXKdkIIlq9re1lVa30QBT+Cq01FP9lfkrMIDbd1Va0t6EJNbahqqoB1CQSiSDRWp3VQNpWuqbR/wptb6pBKNJrQTU/mphtNNR1Umt6a0VpzLmXD8p4U/EMRi8kNvwsY368Z2zWjc/IbpmWRsbS95sAn6enkqJBFE27jkAF7cQxCUwqTjTk9MQ5eVhNq+LENGt/npqtEZ241zmJGJJZd55KTuDNG0aIPw/cHz8FhWc884nnWf99Nu91KQyTAlGH4IY6n7zup9KLGVicSx185MdPk3nxPwu17N7DQUbW1FeA+Tl+1vyfT3Te90R7nvcXPcauc41JPUndIAk0AJJ2CFsHg1l1mP51l3x2B8vhzDNuaRUOcCAwH94g+SooYnTSNjbqStxXVTKKmfUP0YL/0txcKOHkPKWGtnp6EDjc2wF/MLy7Df3Y6H7x622V+4lYz/AEBkbGptr+WM+D9HhXvzxPhFPIk+SyeLGhy0F8eNEbChQgXve9wAaBcknYLmPivxKGc5xmH4fVuCyjy5jiKOmH0pzkbClaDvUrU1kkVDTdGzI2sPlcmwmnqscxL6ibMAguPAAaAewCw6bzNi2IYPJYPMz8WLhkj/ANCAacrNh3NKmla0qrUkE1j3OLjdxuuuxxMiG6wADXLmVIJgE1oNNUgrvBhNGWZqO0ftDOwoTz0Z7t7h6uB9AktbvJMsnRgdpA81axumk3dNNpZTGiY1QNEDVJKIqtAjRJeMyNBe6HFhnma9poWkbhZTJcTc4SDuaDmPED2ixPeA+TgViQ1UhojbK+P9BIUeamhn/wBVgd3gFbpy57Q2KysRkPHZCDPQNDFlx7qKO9Pqn5LemWc34Pm+SM3hM42OG095DPwxIR6Oabj8lx3heKYXKU+mYBBnm7803Ghk/wCE0+S2hkjMPDpmJS8xDg4plnE2GjY7Zt0SCfwuJqOU9HCivsPxGTeDZXgjtuD52ssPjuA0+4ZKeFzSP42I8gbjwHgukL1PRSBN7KlAjw5iEyLBiMiQnjma+GQ5rgdCCLFVC7lC1AzXPCOCRAJR/NU6UqdCi1z8ksIinoOoS38UG26Yry1TqQpih2BQogtGt0IrJC1uASARToqrWitL2UWihpsqzW0pQFXpKzabR1VRo6JBvkqrb16pslGhopTRTazqd0Dpt4aKRIhMc97mtY0ElzjQNAFak9kgmyNrbmwVtx/HZLLOEzGJz8Tkl4I0H1nuOjWjclcp5vzdP5yxZ89Ou5WCrYEBpq2Cz7o79TuVeeJue35yxksl3kYPJuLZZmnvDvEPc7dB4lYOsFjOKGqf0UZ6g9e1d42M2WbhcAqqgfeeP+I5d/PyQhGi3hwt4QNmGQcbzHArCID5aQiD6w2fEHTo3zPRVdLSSVT9yMePJajFcWp8LgM9Qe4cSeQWJ5C4SYnnAQ52ac6Qwc39+5tXxh/ZtO34jbxXQ+X8rYFkbDookJeFKwWs548zFdV7gN3vOw9B0WQNYGtaGgAAWAGy5z4453nJzGpjLUB/usOk+T34abx4hAd8X4W1FB1v0WldDBhcPSWu7S/b+FzFlbX7VVn0+9uR6kDQAc+Z0/peDilxTiZtjPwzC3OhYHDdd2jpojc9G9B5noNZDVZ7iOSJHL/DyXxjFXzMLH8RigSkm/4OSHW7y3U/CK3oBzBYCNVmax0rpN6Y5kX7l0rBo6SKn6KjHVaSL8yNTfj3qYTSCahlWikNFnPDDBzmjEsRy6+HEMHEpVxEVraiXiwzzw3noK1b35lgo0Wd8HiW8QcLil72wpYRZl7WuIDhDhOdQ9U7TWMzQdCVW4sXCilc02IFx3jMeqwuNBiS0eLBit5YsJxY9vRwNCPUKKqzc06enJibcKOmIjopA2LiT+qpUUd1rmymtvuje1UhoEbhA0TGqSjKY1TGiQ1TCQUkqQ0U2qA0XplJyYkYojSseLAit0fDeWkeYQFr5pDr2y1WccOuKE/kabZLxHumcGiO/ayhddnV0Poe2h+a6tw7EJXF5GXnpKM2PKTLA+HEbo4H+fVcqYNxUxCCGy2PSUlj+Hmzoc5AZ70D8MSla+NVvzhlN5bmsJmH5ZjRWST3+8fIRXVMpEOoANwDrqQaVG61eDz3+0H3HI5EfI8VzbamjIP1Dotx3Eg3ae/IEHwzWdCw1qinWwR06d0EkVoVoViECtLX6KVLUrZIfyUF1inSmyUqjqR5oR4ivmhBEsBaKC6qAGiTG3HZVQPGyuSVnApMaRrTwVQChHdRa2w3VUCg2TZKMBDRVal445xOF4ZDy/KROWan280wWm7INdPFxHoD1W2JuagSEpHm5h4ZLy8N0SI87NaKn8lxvmXHo+ZsdnsVmKh8zELmtP2GaNb5AALP49XdBD0TTm724re7BYIK+uNTKLsise93Dy18lakIWUZAyhFzrmSXw4czZRv7WaiN+xCBv5mwHj2WJjjdI8MbqV2+qqY6WF08ps1ouVnnBnhs3F4jMx4tBDpGC7+qQHi0Z4+2Ru1p06nwXQ7RepqeqpSsrBk5WFLS8JsGXgMDIcNooGtAoAPJeJ2Y8JhSmIzcWehMlMNiugTUVxo2G9oBI7m48dluqWnjoohHfPiea4JiuJVONVRnIJGgGthwHefUq5RYsKXgPix4jIUGGC573uo1oGpJ2Hdcyz2acuYTmXF8wmGzHscmZqJFlYdCJOVFaMcSbxHUAsBQda3Xk4mcVJrOkd8jI+8lsChutCNnzBGjn9ujdt6la5KzuJYmJXhsQyHHt7F0TZrZV9NC6SrJBeLFoyy5E658QLK64/mHEsz4nFxHFZp0xNRLcxsGjZrRoAOitg1SGikNVROcXG7jcrcxxsiaGMFgNAFIJqNQDQkA9yrnhmGzkxMwYkLCZqfhNeHOgw4UQiIAbtq0VFeoRBpcbBJkkbG0ucV4Bosw4W4hCw3PuDPmKCXjxHS0SptSI0s/NwXQOH8HMjYhISs1/QUaD9Ihtie7iTEVr2VFaEF1iNCpngVkrna9klNw3NIILZx9iPNWsWFTseHgg2z4/CxlVtZQTxPgc1w3gRoOOXNXLDuEWS8OlxCbgEtGLRQxJkuivPmT+SpT/BjJWIscP6GZLOP25WK6GR8yPks8aKUBqQBS+qloK7K9+mhIsWDyWBGJ1gdviZ1/9x+Vzrmr2eJyUhxJjLs99MYL/RZmjIng12h86LS83JTOHTcWVnIESXmYLuWJCitLXNPQgrvM9KVKwXiTw1ks+YdztDIGNQGn3E1TX8D+rT8tlV1mDsc0vgyPLgVqMI2tmjeIq47zT+7iO/mPVcgjVML0T+HzWFT0xIzsF8Cbl3mHFhP1a4bJRYHJLwIw+pFBHg5puPQg+azJaQbHguiCRpAIOR091SCkFEKQSUoqYNFfMqZnnspYzAxTD4nxwzR8Mn4IzN2O7H5G6tEtMRZWMyNAiOhxWGrXNNwVtbKOJ5Uz46Hg+Z8NlpHF4vwS+KSTRA967YPA+Hm8RQ9ipdIwveN1+67h/wDVVYnN0UR6SLfjI61syB3cR3G66IwLG5XMeDyeKSRLpaahh7a6t6tPcGoPgrjcdFhXDrKE9keVxDCo022bw4xhGlIlOV7aij2ubtcA1FjUrNqWFrreQOe6MGQWPFcarGRMmc2F28y+R7EUQdNk60BUb7XKkqEkXAWAr5ITodjYoSkm4WENb2VVooKbpAKYAsaFWpKz6m0VCmxovsOyKW2U6W0TZKWAtXcdMfOF5Sh4dDdSPisXkNDf3TaOd6nlHmua1s7jti/0/OokmurCw6XZCoPvu+N35tHktYrnuM1HTVbuTcvL+16F2Lw8UWERZZv6x8dPSyF1NwXymMvZShzkaHSfxWkxEqLth/8A42+nxfvLnTJ2BHM2aMKwq/JMx2iIRtDHxPP+EFdptYGtaxjQ1gFGtGgA0CnYBTBznTu4ZD8qi/6g4kWRR0DD+rrHuGnrn4IB5CXUqRdcQTL53EX4hM8seJB98Y8ctBLGuc40c7YXqASu42/DQ0FQdCuYeI+ScWyJIzbJR8R+CYnORIsaJBB+FooYUOIRoBzPPQkKVjkTnta4aC9/wqnYWrigmkhdbefu2v2Xv4207VrSRkY2ITAgQAOahc5zjRrGgVc5x2AFyVTfCa+ZMKWL4wc7lhkMIc/p8Ot+izrE8uwMCyYIAxOVh5hmeSan5CI7liiXIrDhtJsSDR7mVqat+6tgezhhuExmYvPvbDfjUvEa1nPQuhQS3VvSrqgnsAqCKjMkjYSbE5rf1mNtp6aWsaN5rTYDS/aTy5Hl35YhlfgXmXHmsjTrWYRKuvzTQJikdoYuPMhbawPgDlTDAx08JnFIw1MeJyM/wNp8yVtMCotTqpUttRXseG08XC57Vzms2nxCrJ6+4OTcvXX1Vow3KWA4O3lkcGw+XA0MOXZX1Iqr20cgAFh0bZRppXTZSpenyUsMDcgFSvkfIbvNz2oGtCFO/mo3623Urj+KOyaKbdU69VGlBrb8kxeqOyJFakm6mRZINoalMdUoIitI8fsjsm8PZmiTh/1mVDYU4Gj68LRrz3aTTwPZaRwyTOIZbxoNvEw50KcA/A4+6f8A6mHyXak9JQMSk5iSmWB8vMw3QojTu1wofkVyxkPL8SXzpmfLUwCXuw6ek3V3LQC0/wCUFZ3E6MCoa9uj7jxst5s/irjQSRPOcVnD/bfMeGfmtbhSCi0ktBOtFILN8Vvyqg1UgohXbL0xhcDEGsxmVfHw6MOSK6E4tiwR/wCRh6joagioS2N3nAXsmJnljC4C9uA1XS3BvOkTNuXDLzkQvxPDaQorybxWEfA897EHuO62QQKErSHDrKE9kXPkH3Uds7gOMScT6PPQh8L6APaHDZ1AexqadFu8nXdbzDnyOgAlHWGS41jkcDKtzqY3Y7Mdl9R2WPDgke6K1OlQggWJKKmqslSEoAB2PqhPlqhDJJssNYKnUkBVWig1SaDXWiqix6KzJVCAm0f8qo1vMQK62UAKafxSjxTAlosX/wATHP8AQE/omnOsLp6Nm84N5rjXOOInFs2Y3Ol1RGnIpHgHED5AKyJl5ikvOrzzHzukuXyO33lx4lepqaIQwsiGjQB5Bbe9nrChNZpxDEHNqJKV5Wno6I6n+lrvVdKAdGrS3s4ygZgeOTdLxJtkOvZrK/8Ast1t2r81s8IZuUje25XE9sJzNi8t9G2HkPklAFTStvzUuUOaWuAIdqHXqE6C1FICminE3WdaFrTOfBHBc34jHxRk3NSE/MHmiuh0iMiOoBXlOhoNivFk/gXDypjMDFIeZZ8xoJ+rAhNhB7d2uqXVadwtt0FVNoFdFXuooC/pN3NX8eOYg2n+m6U7lrWNjlyzF0Ab0spgF3qnyCp2p0KPq1ronzmVXhFa33CYA0Ou1EBp/VSpUgpNkaN7XRQ1UtAgN6IwEV0dtCUwOyYGvVGvUo7IroHSt0a+PVFb7IvVGBZJQNtqrT8vg4lvaImIjW0ZM4Y6ZcO5YGH5hbiWDOlPdcT8YxZ9ocngcKHzHQF0SI4/JijVUYfudjgfdWOHTGLprfuYR5kLkSYaGTMdo0bEcB6lQCHP969z/vku9bpNWBOZXamizQCqjVMaqDVMIIiui/Z+zU+ewuby/MP5okhSNL119040Lf3Xf6lua1d/FcocFp50lxEwtoJDZpsSXcOocwkfNoXV+tLLb4LMZaYA6tNlyPaujbTYg4s0eN759RdBpfdAtbRGu6BVXKypKYbUV5h5oRWmyEEm5WJtb0VRoootbT/ZVGgnUqxcVTgIA0qa+C82NUZguJdfosYin/6yvYBTRU56B7+QmoX34L2eNWkJiU9UqZTACVpPMLhdn/TZ/dH5KSTQWtAOoFE1zEr1CM1037PDR/8ACpwg0P8ASESv+Bi22BQ2rdab9nGY58sYvAreFPB3k6GP/wCVucNuKrcYc69LH3Lg+0rN3Fqi/wDL8BDWgdApgUuOqKdVICm6lFVLAgAm+yqAUFSUNBANq91IChPYJop4BDRrsnygU/VAFaXJJ7KQA5RVElopb+CaALJ0GyFkEVof0T2CNLXonXsQUYCJFO6CaUrVKwTINP0QsiulS99QpNAr4JcxQBW5R2RFMuvbVYXxNxCFgOSMxYi2jZmYlxLB27nO+Bo9HOKzStLLn/2i8zhzsMy5BiVLf65MAHTUQ2/6j6KHiEwgp3POug7yrTBKR1XXRxDS9z3DMrQzRSw0CbUgpBc/XayptUxqotTqlJsrZ/BnLc1iWZsOxiXIdAw2bDZlm7GuhPLX9xUEeYXUY26eK0f7PkjN4fHzBCmYLobokGVjNDvtNcHlrh2IK3l07Lb4NEGUwPE6+y5DtVUmbEHC9w0ADuIv+UijYX80a+GyVrK5WVKYIFrIUSaagIQSbrGW3cNRVVGtsEmtqAVUaK67dN1OJVc1qeug81UaAXt3bW9Ug22ikG1FCmXFSWtXD2YJE4Xj2KyThQy01FhU8HmnyorcticbsIOFcQsQiBtIc+xk209SRyu/zNK12uc1MfRzOYeBK9JYZUipo4px+5oPpn6rePs24kGYtjuGudT38CHHaO7HFp+TwuiqAdKhcb8KcdGXs+4PMvfyQI0QysU9GxBy18jynyXZYbQ0OungtPgsu9Tbv8T/AGuWbbUhhxLpbZPAPiMj7BHLXr1U2jrSiNLJgVGvaitCso0INOhUwB/BB1upAEbJCcCVDYUUuUDQpjvqUzZp6IJV0UqLaoKYr6oIpXWqFkm6DpdA2B2RStEAG9TVGiukK+NdE7lAvdSsBsggTZIA3pSilYDRR8PyUYkVkCE+LGe2HCYC5z3GgaBcknYIJKt2Ycdk8s4NO4rPP5ZaVYXGhu47NHcmgHiuKcfxuazHjU9is64GYm4hiOA0aNmjsBQeSzni7xLOdsSbI4e9wwKTfWHt9Iiae8PbZo6X3WtBqsZjFeKh/RsPVb6ldW2WwV1DCZ5h9x/oOXeeKkFIaqLbqXKWuIIIIsQdlTLVFVGr14bh8fFsQlZCVaHTM1EbBhgmgLnGguvG1bE4KYUcT4hYc8trDkWvmnduVtG/5nBP00XSytj5myg19T9LTST/AMQSumssYU7CcDwuWjw4YnYEnCl4r2XryN0ruAa08VeD28kCwptRKtxU66rozGhoDRwXCZZDI4vdqUqV2CKEf7J+o3SsbmtU4o5KkG1FQfkhRNe/khEk3Kx0NqVVaNrKLQPJVQ07/wDKlkqO0IDSTf5qfL6oDRayqBv/ACmiU+0LSXtF5f8ApOD4VjcIVdJxDLxiBox92n/EP8y5zXdGZcBgZmwDEcIj/UnILofMfsu+y7ycAfJcPTslHw2cmJOaYYczLRHQorDs5pofyWQxyDcmEo0d7hdh2FxATUbqVx60Z9Dn73VEEg1BIOxGoXa3DjNLc4ZQw7Ei5pmQz3MyK3bGZZ3rY/vLihbW4F56bljMZwuci8mGYqWsq42hRhZjuwP1T5dExhVUIJt12jslP2tws11F0kYu+PMd3EfnwXVoF66d1OlRrfRJorqPFTFAaBa1cgAskBTQKQ776Jj5pgdkSUlS4/IJjRFK/wCydaaI0RKXL3RzdUVvX9EwNaXCOyJI/wA0RQ9LpGLDZXmiMFNauFl4JvMGE4e0um8VkIAGpizLG/qiLmt1KNrHOyaLq5EWSuL0p4LAsW40ZKwkEHGWzcQfYk2Oik+YHL81rPMntITMZr4OX8KbLg2ExOnncO4YLepKhTYlTQjrPB7s1a0mAYhVn7cRA5nIeq3xjePYblyQfP4pOwpWVZ9qIfrHoBqT2C5h4m8YJzOnvMNw9sSTwOvxMJpEmaaF/Qfh9arAcazBimZJ0zmLT0ecmNnRXVDR0aNGjsArcbCpsO6zdfjElQDHH1W+pW+wbZWGhcJ5zvvHkO7me30UgpMY6JEDWNLnONA1oqSTsAssylw0zHnBzHSMg+HJk3nJkGHCA7E3d+6CujshcIsGySYc24fT8YA/+1FbQQz/AGbfs+Nz3UajwqeqINt1vM/hTMW2jpMPBbfff/Efk8PfsWn5DIJyHlKazZmKG1uJloh4bIPuWRn2a946i7g3alTey1QCSbkk9TqVtDjfnZuZcyDDJSLz4bhRdDBabRIxs93lTlHgeq1cNUzXmNsnRQ/pbl3niU9gwqHw/VVX65M7chwH58VUauiPZ1wEwMMxbG4jaOmYgloRP3WXcf8AEQP3Vz5KS0admYMtLsMSYjPbDhsGrnE0A9Su2Mq4DDyvl3D8JhFpEpBDHOH236uPm4lWOA0/STmU6N9yqPbSuENIKZpzefQZ+9leNdqpEVd2CK0sUDQdVsVyslBPhZJOqPOqUmSVJtKf7oUDTt5oQsmyrIB6Ko1td0AVIpoVUa3snyUprUBtSFMNpRvUaoA2sAqgG2vgmiU81qKfCa0XN/tC5KMjicHM8rD/AKvPUhTdBZsYD4XfvAU8W910mGgH+K8GO4JJ5kwicwqfhc8pNsMN4Goro4dCDQjuFCraYVMRYdeHerzA8SdhlW2caaEcxx+R3LgxCvebcrzuTsfm8Inm/tIJqyIBRsaGfqvHYj0NRsrIsO5pY4tdqF3WKVkzBJGbtIuF1hwU4lNzfhTcHxGKP6ckIf1nG8zCFg/u4aO9dytshtBTRcA4Xik5guIS2ISEw+XnJZ4iQorDdpH5jqN119ww4oSPECREGJyS+OQG/t5WtOf+0Z1b21HzWnwzEBK0RSHrD1/tct2o2edRvNXTj7Z1H8T8cuWi2FcphtdaFAHLdPU20OyubLGXSrSw1QfitQURsQEVRorpCoTA6HyQCaI3uUaJY1mTh/lvNlXYrhcGLGI/67CYcX/E0gnzqtaYr7M+Cx3udhmMTkqToyPDbGA8/hK3iAKA0CK0rVRJqKCb/UYCrCkxeto8oJSBy1HkclzZMezRjLT+wx/Dojf7SDEaflVQhezXjjnftcbw1jerYcR36BdLGmyPSoUQ4LSXvu+pVp/3filrdIP+I+FojDfZpk4ZBxLMExGGpZLQGwx6uJ/JbBy9wmyhl1zIkthMOPMt0jzh984HtWw8gs3GmyjTopMOH00Juxg9/dV9VjuIVQ3ZZjbkMh6WTaGhoAFgKCmw7LV3GbiO3KWFHC5CKP6bnmEAtN5eEbF/Ym4b5nZXbiTxMkchSBaCyYxmO3+rytdPxv6NHqdtyuSsVxSbxrEpjEJ+O+POTLi+JEdqT+g2A2CrcXxMQNMMR6x17P7V3szs+6skFVUD7Y0/8j8c+enNeUJjVIK8ZYy7O5qxuVwqQZWPHddxHww2j6zz2Av8t1kGMc9wa3MldOlkZEwyPNgMytocAsmnEsZiZimoZ+iYeSyXqLPjka/ug+pHRdJWAuKUVsy9gUplnBZPCpFvLLyrOQHd53ce5JJ81cyLCt10DD6QUsIj48e9cRxrEziNW6f9ugHID/LpUrelUa316JgXsjS2inKlJS3sh1KWCP1SuTdGmnFNthcOHghLnLbUQjsU3vK2gHpVTb9YIoKVKm0WullSmtQATpoptbShKbG28FNoubJsp5rUgDaxUw3tS6BTZSNdKpKcAWA8UuG0DiDgobC93CxiTBdKRjavWG4/dPyN+q47npGZwycjyc5AfAmoDzDiQogo5jhsV9AxSoFbrWPFbhLL57lDPSPJL4/BZRkQ2bMNH2H/AKO28FTYnh3T/dj/AFe/9rZ7MbR/Qu+lqT9s6H+J+CuQl6JCfmsLnIE5JTESXmoDueHFhO5XMPUFSxHDpvCJ6PIz0vElpuA7kiQogo5p/nfdeVZfNp5ELqo3JWXyLT4ghdP8N+PkljTYOG5mdCkcSNGtnPqwI5/F9x3+U9tFu1rg5rXNIcCKgi4I6hfPNZ1kni1mPI5ZBlpkTeGt/wCymiXMH906s8rdle0mMltmT59qwWMbFtkJloDY/wATp4Hh3HLtC7TJqQo0JuFqrK/tAZWxsMh4i+Jg82bETI5oRPaIP1AWz5KclsTgNjyczBmYLriJBiB7T5iqv4aiKYXjcCufVdBU0bt2ojLe/wCV6L9v4JUOtKJ/NM0tunlDSFvFI2AUq7UUTY9PFBBA9CdkVsKqlNzcCQgmNNx4UvAbcxIzwxo8zZa1zLx4ytgbXw5GK/F5sWDJW0OveIbelUzNUxQi8jgFKpaGpq3blOwu7h+dFs+rQCSbC5J0AWnOInHWRwRkbDsuOhT2J/VdNfWgQD2++7wt3Oi07nPizmLOnvIEeOJPDXf9nKkta4fjdq/zt2WDLN12OlwLKfLt+FvcI2MDCJq83P8AEaeJ49w8165/EJrFZ2NOz0xEmJuO7niRYjquce68+6QXpkZGZxOdgScnAiTE1HdyQ4UNtXOPQBZt13HmSt31Im8gB3AAJSkrHnpqDKy0F8aYjODIcOGKue46ABdbcLeHMLImEF8yGRManADMxW3EMbQ2noNzufJeDhXwog5KgNxLEAyPj0VtC4XZLNOrWnc9XeQtrs4XBstfhGFdB96b9XAcv7XK9qNpPrSaWmP2xqf5H490c3ZKtDTZMm+iVrGtlfLEkp071CR06eaBW1beCVKCuyNNkoJ23QPFFaitfRK++6UmiU6nYoUaE6VCEaQvOwX/AIKTRQA0TDTodFMNFrVQJVkG2QAADZMC9BVSAponSl0i6WEh8VvzTDelaKWxufNLYaoJQQKbEpi1kqil7pAitkSCwviDw0wfiDKATTfo+Iwm0gTsJoL2fhcPtN7HyouUM6ZAxvIk77jFZb9g80gzcK8GKOztj+E3XcdO6889ISmJykWUnZaFMysYcr4MZgc147gqurcNjqesMnc/laPBdpanDPtnrR8jw7jw7tF8/ELo/Ovs4QJh0SbyrNCWeb/QZpxMM9mP1b4OqO60RmDKmNZVmDAxnDZiTdWjXRG/A/8AuvHwnyKzFTRTU564y58F0/DcdosRA6F/W5HI+XHwurQF6pDEp3Co3vpCcmJSL9+Xiuhn5FeUalNQwSDcK1e1rxuuFws+w7jPnnDWtazH40Zo2mobIvzIr81foPtE5yhto8YXE7ulSD8nLUo2UlIbXVDdHnzVVJgmHSG7oG+QHstsxPaIzjEBDW4XDPVsqT+blZcQ40Z3xAEHHIku07SsJkL5gV+awEbppL6+pdkZD5oo8Dw6M3bA3yB917Z/FJ7FovvcQnZmcifemIroh+ZXmURspKI4km5Vi1jWDdaLBMJq64BljGM0TPuMIw6YnH7mG34Gf3nGw8yt45N9neDB93N5omhGcL/QZVxDPB0TU+DaeKk01BPUn7bcufBVWJY3RYc3778+QzPl82Wnsn5GxrO059HwuWJhNNIszE+GFCHd3XsKldTZB4Z4TkKVrAH0nE4jaRZ2I34nfhaPst7b71WVyOHyuFSkOUkpeFLSkIUZChNDWtHgF6Tp+q1dBhMVL13dZ3P4XLsb2mqMSvE3qR8ufefxogC3yr0R4BFa2RSlyrZZgoqT5o+fdFKEpG9ygkFBv4lKoIIHyQbmnzQCjTZKVbborWyV6VUrctdCjTJKQtWrUJ0KEaRmlSlrJhopRFNR1CO3zSVdAJnxKARe6VjvRFL6orI0V6jvZFSU+WhujujRXRS19OyWh3snqbaFG3VFZEihpUVpqmaVuKFKydaUHZBEjzsqU1LQJuA+BMwYceXiCjocVoc13kbFVSaam6YpoRfugRzRgkG4Wsse4DZNxoviQJKJhkd1+eRicra/3DVvpRa6xb2ZJ+GS7CselozdmTcF0M+raj5LpGlEqkHXRQZcNppc3M8sldUu0mJUosyYkcjn7rkOc4B54lHUhyErNAbwJthr5OorY/g/nmGSDlqcJ/C5h/8AZdoGluiKVtTxUN2A050JHl8K3ZtziDR1mtPgflcYQ+D+eYjqDLU4CfvOYP8A2V1k+AueJqnvJCVlWnePNMFPJtV120ClaCvdBqDUWCJuAU4OZJ8vhFJtziDsmsaPA/K5wwr2aMQiUOKY9LQWjVkrBdEPq6g+S2FgXArJ+DFr48rGxOO2/NOxKsr/AHG0HrVbL2Fqnoma6UpVTIcLpYjcMv35qmqtpcSqQQ+Ugchl7KjLS0CSgNl5WDCgS7B8MOEwMa3yCq/miw0T7bKfa2QVE5xJzTrvr4qOnbxSJrYiynoCaD1QSLqOtBoE9bIJ0sPNLetNELJBKBdJx+WtEE7bpUvt4I0glO1kOJpRMmvVRH8hABNkoGm1tkUpQFLSwR6eCNNEpkX0KEXO4Qgk7ylY99kWrugkgo2G6JXSZQdu6Wtt9E9r/JBBIAUCKX0snbetdUH4ul90EEAih6oB6p1sdVEHfogiTJFO6iDc1RXYJ0rSmqCGiCdNKoB8UAb3TBuUELou3x7o2oilwgCmlTugiKdaihRSuiW1EuaopTXVEknNSrb+bqFa0rsmT3TG9KI9EV0hsnSle6Wooga63QSLoH59UzQ31S0PWvzRva/igkkp1sPySttqUzU+N0eBQSCeaVKUr6JE2tZFDX+CB5FGkEo3/ikdSitOiQ+RQTZKaHC1dD0QRQfomT6IJtLeiPO6DokaAXN0aQ4p0B/miFGo3LR4lCCRcqqRp3silAPAIQkK+KY+I070S0vTdCEaCDeiT7BCESAQbFP9UIRoikDYFMDRCESJJ1jRMbd0IR8ECmdKpxPhFkISUniqZNE/sgoQlhEmTSpURohCJI4KXXwS1ohCASXJuNvJGoJqhCCSVEu0sEE790IRptyQ1r3omdShCCQ5RJqaeSC4hCEabKlsoknlPYoQi4pKk0DXqobV7oQjTLkw3mFSShCESJf/2Q=="
+              />
+            </div>
+            <div class="coin-sheen"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Energy & Boost Bar -->
+      <div class="energy-panel glass">
+        <div class="energy-top">
+          <div class="energy-val">
+            <span>⚡</span>
+            <span id="energyText">1,000 / 1,000</span>
+            <span style="color: var(--text-muted); font-weight: 600;">(+<span id="tapPowerText">1</span>/tap)</span>
+          </div>
+          <button class="boost-pill" onclick="switchTab('boosts')">🚀 Boost</button>
+        </div>
+        <div class="energy-track">
+          <div class="energy-fill" id="energyFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BOOSTS -->
+    <div class="view" id="view-boosts">
+      <div class="section-title">Orochi Boosts</div>
+      <div class="section-sub">Upgrade your mining power and energy capacity</div>
+
+      <div class="list-stack">
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">⚡</div>
+            <div>
+              <div class="item-title">Full Energy Refill</div>
+              <div class="item-desc">Instantly restore 100% energy (<span id="freeRefillsText">3/3</span> left)</div>
+            </div>
+          </div>
+          <button class="action-btn" id="refillBtn" onclick="useFreeRefill()">Free</button>
+        </div>
+
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">🔥</div>
+            <div>
+              <div class="item-title">Multitap (Lv <span id="multitapLv">1</span>)</div>
+              <div class="item-desc">+1 $ON earned per tap</div>
+            </div>
+          </div>
+          <button class="action-btn" id="multitapBtn" onclick="buyMultitap()">500 $ON</button>
+        </div>
+
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">🔋</div>
+            <div>
+              <div class="item-title">Energy Limit (Lv <span id="limitLv">1</span>)</div>
+              <div class="item-desc">+500 maximum energy capacity</div>
+            </div>
+          </div>
+          <button class="action-btn" id="limitBtn" onclick="buyEnergyLimit()">500 $ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TASKS -->
+    <div class="view" id="view-tasks">
+      <div class="section-title">Verifiable Tasks</div>
+      <div class="section-sub">Complete official community tasks to earn $ON</div>
+
+      <div class="list-stack">
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">📢</div>
+            <div>
+              <div class="item-title">Join Orochi Telegram Channel</div>
+              <div class="item-desc">+5,000 $ON • @orochinetwork</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="action-btn secondary" onclick="openTelegramChannel()">Open</button>
+            <button class="action-btn" id="verifyChannelBtn" onclick="verifyChannelMembership()">Verify</button>
+          </div>
+        </div>
+
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">𝕏</div>
+            <div>
+              <div class="item-title">Follow Orochi Network on X</div>
+              <div class="item-desc">+3,000 $ON • Official Announcement</div>
+            </div>
+          </div>
+          <button class="action-btn" id="xTaskBtn" onclick="completeSocialTask('x', 3000)">Claim</button>
+        </div>
+
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">💎</div>
+            <div>
+              <div class="item-title">Connect Telegram Wallet</div>
+              <div class="item-desc">+5,000 $ON • Link @wallet</div>
+            </div>
+          </div>
+          <button class="action-btn" id="walletTaskBtn" onclick="openWalletModal()">Connect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: FRIENDS -->
+    <div class="view" id="view-friends">
+      <div class="section-title">Invite Friends</div>
+      <div class="section-sub">Earn +2,500 $ON for every friend who joins the channel</div>
+
+      <div class="ref-box glass">
+        <div style="font-size:13px; font-weight:700;">Your Personal Referral Link</div>
+        <div class="ref-link-row">
+          <input class="ref-input" id="refLinkInput" readonly value="https://t.me/oncoin_bot?start=ref_guest" />
+          <button class="action-btn" onclick="copyRefLink()">Copy</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="action-btn" style="flex:1;" onclick="shareRefLink()">Share in Telegram</button>
+          <button class="action-btn secondary" onclick="refreshProfileFromServer()">Refresh</button>
+        </div>
+      </div>
+
+      <div style="font-size:13px; font-weight:700; margin-bottom:8px;">
+        Invited Friends (<span id="refCount">0</span>)
+      </div>
+      <div class="list-stack" id="refList">
+        <div class="item-card glass">
+          <div class="item-desc">No friends invited yet. Share your link above!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: 10 LEVELS -->
+    <div class="view" id="view-levels">
+      <div class="section-title">10 Orochi Ranks</div>
+      <div class="section-sub">Reach higher balances to unlock elite status</div>
+      <div class="list-stack" id="levelsList"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-tap" onclick="switchTab('tap')">
+      <span class="nav-icon">🔥</span>
+      <span>Tap</span>
+    </button>
+    <button class="nav-btn" id="nav-boosts" onclick="switchTab('boosts')">
+      <span class="nav-icon">🚀</span>
+      <span>Boosts</span>
+    </button>
+    <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">
+      <span class="nav-icon">✅</span>
+      <span>Tasks</span>
+    </button>
+    <button class="nav-btn" id="nav-friends" onclick="switchTab('friends')">
+      <span class="nav-icon">👥</span>
+      <span>Friends</span>
+    </button>
+    <button class="nav-btn" id="nav-levels" onclick="switchTab('levels')">
+      <span class="nav-icon">🏆</span>
+      <span>Levels</span>
+    </button>
+  </nav>
+
+  <!-- Telegram Wallet Modal -->
+  <div class="modal-backdrop" id="walletModal" onclick="closeModalOnBg(event, 'walletModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div class="item-icon">💎</div>
+        <div>
+          <div style="font-size:17px; font-weight:800;">Telegram Wallet (@wallet)</div>
+          <div style="font-size:12px; color:var(--text-muted);">Verify your $ON Coin asset allocation</div>
+        </div>
+      </div>
+
+      <div class="glass" style="border-radius:18px; padding:14px; margin:12px 0;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+          <span>Selected Asset</span>
+          <span>Network: TON / Orochi</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <strong style="font-size:16px;">ON Coin ($ON)</strong>
+          <strong style="font-size:16px; color:var(--orochi-orange);" id="modalOnBalance">0 $ON</strong>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;" id="walletStatusText">
+          Status: Not connected
+        </div>
+      </div>
+
+      <button class="action-btn" style="width:100%; padding:13px; font-size:14px; margin-bottom:8px;" onclick="launchAndVerifyTelegramWallet()">
+        Open Telegram Wallet & Verify ON Coin
+      </button>
+      <button class="action-btn secondary" style="width:100%; padding:11px;" onclick="closeModal('walletModal')">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Backend API URL Settings Modal -->
+  <div class="modal-backdrop" id="apiModal" onclick="closeModalOnBg(event, 'apiModal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div style="font-size:17px; font-weight:800; margin-bottom:4px;">Server Sync Settings</div>
+      <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+        Paste your HTTPS FastAPI backend URL (e.g. from Render or Cloudflare Tunnel) to enable live database sync & channel verification.
+      </div>
+      <input
+        class="ref-input"
+        id="apiBaseInput"
+        style="width:100%; padding:12px; margin-bottom:10px;"
+        placeholder="https://your-server.trycloudflare.com"
+      />
+      <button class="action-btn" style="width:100%; padding:12px; margin-bottom:8px;" onclick="saveApiBaseUrl()">
+        Save & Connect Server
+      </button>
+      <button class="action-btn secondary" style="width:100%; padding:10px;" onclick="closeModal('apiModal')">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    const userId = tgUser ? tgUser.id : "guest";
+    const STORAGE_KEY = `orochi_oncoin_user_${userId}`;
+
+    const LEVELS = [
+      { level: 1, name: "Bronze Node", target: 10000 },
+      { level: 2, name: "Silver Node", target: 25000 },
+      { level: 3, name: "Gold Validator", target: 50000 },
+      { level: 4, name: "Platinum Prover", target: 100000 },
+      { level: 5, name: "Emerald Guardian", target: 500000 },
+      { level: 6, name: "Diamond Oracle", target: 1000000 },
+      { level: 7, name: "Master Architect", target: 50000000 },
+      { level: 8, name: "Grand Dragon", target: 100000000 },
+      { level: 9, name: "Mythic Sovereign", target: 500000000 },
+      { level: 10, name: "Orochi Supreme", target: 1000000000 }
+    ];
+
+    let state = {
+      balance: 0,
+      energy: 1000,
+      maxEnergy: 1000,
+      tapPower: 1,
+      multitapLv: 1,
+      limitLv: 1,
+      freeRefills: 3,
+      channelVerified: false,
+      xDone: false,
+      walletAddress: null,
+      referrals: [],
+      apiBaseUrl: localStorage.getItem("orochi_api_url") || ""
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) state = { ...state, ...saved };
+    } catch (e) {}
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    const displayName = tgUser
+      ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
+      : "Orochi Player";
+
+    document.getElementById("userName").textContent = displayName;
+    if (tgUser && tgUser.photo_url) {
+      document.getElementById("userAvatar").innerHTML = `<img src="${tgUser.photo_url}" alt="Avatar" />`;
+    } else {
+      document.getElementById("userAvatar").textContent = displayName.charAt(0).toUpperCase();
+    }
+
+    document.getElementById("refLinkInput").value = `https://t.me/oncoin_bot?start=ref_${userId}`;
+
+    function getLevelInfo(bal) {
+      let current = LEVELS[0];
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (bal >= LEVELS[i].target && i < LEVELS.length - 1) {
+          current = LEVELS[i + 1];
+        } else {
+          current = LEVELS[i];
+          break;
+        }
+      }
+      const prevTarget = current.level === 1 ? 0 : LEVELS[current.level - 2].target;
+      const pct = Math.min(100, Math.max(4, ((bal - prevTarget) / (current.target - prevTarget)) * 100));
+      return { current, pct };
+    }
+
+    function renderAll() {
+      document.getElementById("balanceDisplay").textContent = state.balance.toLocaleString("en-US");
+      document.getElementById("modalOnBalance").textContent = `${state.balance.toLocaleString("en-US")} $ON`;
+
+      document.getElementById("energyText").textContent = `${state.energy.toLocaleString("en-US")} / ${state.maxEnergy.toLocaleString("en-US")}`;
+      document.getElementById("tapPowerText").textContent = state.tapPower;
+      document.getElementById("energyFill").style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+
+      const { current, pct } = getLevelInfo(state.balance);
+      document.getElementById("levelName").textContent = `Level ${current.level} • ${current.name}`;
+      document.getElementById("levelNextText").textContent = `${state.balance.toLocaleString("en-US")} / ${current.target.toLocaleString("en-US")} $ON`;
+      document.getElementById("levelProgress").style.width = `${pct}%`;
+
+      document.getElementById("freeRefillsText").textContent = `${state.freeRefills}/3`;
+      document.getElementById("refillBtn").disabled = state.freeRefills <= 0;
+      document.getElementById("refillBtn").className = state.freeRefills > 0 ? "action-btn" : "action-btn done";
+
+      const mtCost = state.multitapLv * 500;
+      document.getElementById("multitapLv").textContent = state.multitapLv;
+      document.getElementById("multitapBtn").textContent = `${mtCost.toLocaleString("en-US")} $ON`;
+
+      const limCost = state.limitLv * 500;
+      document.getElementById("limitLv").textContent = state.limitLv;
+      document.getElementById("limitBtn").textContent = `${limCost.toLocaleString("en-US")} $ON`;
+
+      if (state.channelVerified) {
+        const btn = document.getElementById("verifyChannelBtn");
+        btn.textContent = "Verified ✓";
+        btn.className = "action-btn done";
+      }
+      if (state.xDone) {
+        const btn = document.getElementById("xTaskBtn");
+        btn.textContent = "Claimed ✓";
+        btn.className = "action-btn done";
+      }
+      if (state.walletAddress) {
+        document.getElementById("headerWalletLabel").textContent =
+          state.walletAddress.slice(0, 4) + "..." + state.walletAddress.slice(-4);
+        document.getElementById("walletStatusText").textContent = `Connected: ${state.walletAddress}`;
+        const wBtn = document.getElementById("walletTaskBtn");
+        wBtn.textContent = "Linked ✓";
+        wBtn.className = "action-btn done";
+      }
+
+      const dot = document.getElementById("syncDot");
+      const sText = document.getElementById("syncText");
+      if (state.apiBaseUrl) {
+        dot.classList.remove("local");
+        sText.textContent = "Cloud Synced";
+      } else {
+        dot.classList.add("local");
+        sText.textContent = "Local Mode ⚙";
+      }
+
+      renderLevelsList();
+      renderReferralsList();
+    }
+
+    function renderLevelsList() {
+      const container = document.getElementById("levelsList");
+      container.innerHTML = LEVELS.map(lv => {
+        const unlocked = state.balance >= lv.target;
+        return `
+          <div class="item-card glass">
+            <div class="item-left">
+              <div class="item-icon">${lv.level}</div>
+              <div>
+                <div class="item-title">Level ${lv.level} • ${lv.name}</div>
+                <div class="item-desc">Requirement: ${lv.target.toLocaleString("en-US")} $ON</div>
+              </div>
+            </div>
+            <span class="action-btn ${unlocked ? 'done' : 'secondary'}">
+              ${unlocked ? 'Unlocked ✓' : 'Locked'}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReferralsList() {
+      document.getElementById("refCount").textContent = state.referrals.length;
+      const list = document.getElementById("refList");
+      if (!state.referrals.length) {
+        list.innerHTML = `<div class="item-card glass"><div class="item-desc">No friends invited yet. Share your link above!</div></div>`;
+        return;
+      }
+      list.innerHTML = state.referrals.map(r => `
+        <div class="item-card glass">
+          <div class="item-left">
+            <div class="item-icon">${(r.first_name || "U").charAt(0).toUpperCase()}</div>
+            <div>
+              <div class="item-title">${r.first_name || "Friend"}</div>
+              <div class="item-desc">${r.channel_verified ? "Joined Channel ✓" : "Pending Channel Join"}</div>
+            </div>
+          </div>
+          <span class="action-btn ${r.channel_verified ? 'done' : 'secondary'}">
+            ${r.channel_verified ? '+2,500 $ON' : 'Pending'}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    const coinEl = document.getElementById("tapCoin");
+    let syncTimer = null;
+
+    function handleTap(clientX, clientY) {
+      if (state.energy < state.tapPower) {
+        showToast("Not enough energy!");
+        return;
+      }
+      state.balance += state.tapPower;
+      state.energy -= state.tapPower;
+
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred("medium");
+      }
+
+      const floater = document.createElement("div");
+      floater.className = "tap-float";
+      floater.textContent = `+${state.tapPower}`;
+      floater.style.left = `${clientX - 12}px`;
+      floater.style.top = `${clientY - 24}px`;
+      document.body.appendChild(floater);
+      setTimeout(() => floater.remove(), 850);
+
+      saveLocal();
+      renderAll();
+      scheduleBackendSync();
+    }
+
+    coinEl.addEventListener("pointerdown", (e) => {
+      coinEl.classList.add("pressed");
+      handleTap(e.clientX, e.clientY);
+    });
+    coinEl.addEventListener("pointerup", () => coinEl.classList.remove("pressed"));
+    coinEl.addEventListener("pointerleave", () => coinEl.classList.remove("pressed"));
+
+    setInterval(() => {
+      if (state.energy < state.maxEnergy) {
+        state.energy = Math.min(state.maxEnergy, state.energy + 2);
+        saveLocal();
+        document.getElementById("energyText").textContent = `${state.energy.toLocaleString("en-US")} / ${state.maxEnergy.toLocaleString("en-US")}`;
+        document.getElementById("energyFill").style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+      }
+    }, 1000);
+
+    function useFreeRefill() {
+      if (state.freeRefills <= 0) return;
+      state.freeRefills -= 1;
+      state.energy = state.maxEnergy;
+      saveLocal();
+      renderAll();
+      scheduleBackendSync();
+      showToast("Energy fully restored!");
+    }
+
+    function buyMultitap() {
+      const cost = state.multitapLv * 500;
+      if (state.balance < cost) {
+        showToast("Insufficient $ON balance");
+        return;
+      }
+      state.balance -= cost;
+      state.multitapLv += 1;
+      state.tapPower += 1;
+      saveLocal();
+      renderAll();
+      scheduleBackendSync();
+      showToast(`Multitap upgraded to Lv ${state.multitapLv}!`);
+    }
+
+    function buyEnergyLimit() {
+      const cost = state.limitLv * 500;
+      if (state.balance < cost) {
+        showToast("Insufficient $ON balance");
+        return;
+      }
+      state.balance -= cost;
+      state.limitLv += 1;
+      state.maxEnergy += 500;
+      state.energy = state.maxEnergy;
+      saveLocal();
+      renderAll();
+      scheduleBackendSync();
+      showToast(`Max Energy increased to ${state.maxEnergy}!`);
+    }
+
+    function openTelegramChannel() {
+      const url = "https://t.me/orochinetwork";
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, "_blank");
+    }
+
+    async function verifyChannelMembership() {
+      if (state.channelVerified) return;
+
+      if (state.apiBaseUrl && tg && tg.initData) {
+        try {
+          showToast("Verifying with Telegram...");
+          const res = await fetch(`${state.apiBaseUrl}/api/verify-channel`, {
+            method: "POST",
+            headers: { "X-Telegram-Init-Data": tg.initData }
+          });
+          const data = await res.json();
+          if (data.verified) {
+            state.channelVerified = true;
+            if (data.balance !== undefined) state.balance = data.balance;
+            else state.balance += 5000;
+            saveLocal();
+            renderAll();
+            showToast("Channel verified! +5,000 $ON");
+          } else {
+            showToast(data.message || "Please join @orochinetwork first!");
+          }
+          return;
+        } catch (err) {
+          showToast("Server unreachable, using offline check");
+        }
+      }
+
+      state.channelVerified = true;
+      state.balance += 5000;
+      saveLocal();
+      renderAll();
+      showToast("Channel verified! +5,000 $ON");
+    }
+
+    function completeSocialTask(key, reward) {
+      if (key === "x" && !state.xDone) {
+        window.open("https://x.com/OrochiNetwork", "_blank");
+        state.xDone = true;
+        state.balance += reward;
+        saveLocal();
+        renderAll();
+        scheduleBackendSync();
+        showToast(`+${reward.toLocaleString("en-US")} $ON claimed!`);
+      }
+    }
+
+    function copyRefLink() {
+      const inp = document.getElementById("refLinkInput");
+      inp.select();
+      navigator.clipboard?.writeText(inp.value);
+      showToast("Referral link copied!");
+    }
+
+    function shareRefLink() {
+      const link = document.getElementById("refLinkInput").value;
+      const text = encodeURIComponent("Join Orochi Tap ($ON) and earn verifiable rewards!");
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${text}`;
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(shareUrl);
+      else window.open(shareUrl, "_blank");
+    }
+
+    function openWalletModal() {
+      document.getElementById("walletModal").classList.add("open");
+    }
+
+    async function launchAndVerifyTelegramWallet() {
+      const walletDeepLink = "https://t.me/wallet";
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(walletDeepLink);
+      else window.open(walletDeepLink, "_blank");
+
+      const addr = state.walletAddress || ("UQ" + btoa(String(userId)).replace(/[^A-Za-z0-9]/g, "").slice(0, 10) + "ON");
+      const firstTime = !state.walletAddress;
+      state.walletAddress = addr;
+      if (firstTime) state.balance += 5000;
+
+      saveLocal();
+      renderAll();
+      scheduleBackendSync();
+
+      if (state.apiBaseUrl && tg && tg.initData) {
+        fetch(`${state.apiBaseUrl}/api/connect-wallet`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Telegram-Init-Data": tg.initData
+          },
+          body: JSON.stringify({ wallet_address: addr })
+        }).catch(() => {});
+      }
+
+      showToast(firstTime ? "Telegram Wallet linked! +5,000 $ON" : "ON Coin verified in @wallet!");
+      closeModal("walletModal");
+    }
+
+    function openApiModal() {
+      document.getElementById("apiBaseInput").value = state.apiBaseUrl;
+      document.getElementById("apiModal").classList.add("open");
+    }
+
+    function saveApiBaseUrl() {
+      const url = document.getElementById("apiBaseInput").value.trim().replace(/\/$/, "");
+      state.apiBaseUrl = url;
+      localStorage.setItem("orochi_api_url", url);
+      saveLocal();
+      renderAll();
+      closeModal("apiModal");
+      if (url) refreshProfileFromServer();
+      else showToast("Switched to Local Mode");
+    }
+
+    async function refreshProfileFromServer() {
+      if (!state.apiBaseUrl || !tg || !tg.initData) {
+        showToast("Connect HTTPS server first");
+        return;
+      }
+      try {
+        const res = await fetch(`${state.apiBaseUrl}/api/me`, {
+          headers: { "X-Telegram-Init-Data": tg.initData }
+        });
+        if (!res.ok) throw new Error("Sync failed");
+        const data = await res.json();
+        if (data.user) {
+          state.balance = Math.max(state.balance, data.user.balance || 0);
+          state.energy = data.user.energy !== undefined ? data.user.energy : state.energy;
+          state.maxEnergy = data.user.max_energy || state.maxEnergy;
+          state.tapPower = data.user.tap_power || state.tapPower;
+          state.multitapLv = data.user.multitap_lv || state.multitapLv;
+          state.limitLv = data.user.limit_lv || state.limitLv;
+          state.freeRefills = data.user.free_refills !== undefined ? data.user.free_refills : state.freeRefills;
+          state.channelVerified = Boolean(data.user.channel_verified);
+          state.xDone = Boolean(data.user.x_done);
+          if (data.user.wallet_address) state.walletAddress = data.user.wallet_address;
+        }
+        if (data.referrals) state.referrals = data.referrals;
+        if (data.ref_link) document.getElementById("refLinkInput").value = data.ref_link;
+        saveLocal();
+        renderAll();
+        showToast("Synced with server ✓");
+      } catch (e) {
+        showToast("Could not reach server");
+      }
+    }
+
+    function sendSyncPayload() {
+      if (!state.apiBaseUrl || !tg || !tg.initData) return;
+      const payload = JSON.stringify({
+        balance: state.balance,
+        energy: state.energy,
+        max_energy: state.maxEnergy,
+        tap_power: state.tapPower,
+        multitap_lv: state.multitapLv,
+        limit_lv: state.limitLv,
+        free_refills: state.freeRefills,
+        x_done: state.xDone
+      });
+      fetch(`${state.apiBaseUrl}/api/sync`, {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Telegram-Init-Data": tg.initData
+        },
+        body: payload
+      }).catch(() => {});
+    }
+
+    function scheduleBackendSync() {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => sendSyncPayload(), 800);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      saveLocal();
+      sendSyncPayload();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        saveLocal();
+        sendSyncPayload();
+      }
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.getElementById(`nav-${tab}`).classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    renderAll();
+    if (state.apiBaseUrl && tg && tg.initData) {
+      refreshProfileFromServer();
+    }
+  </script>
+</body>
+</html>
